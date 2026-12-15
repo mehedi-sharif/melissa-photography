@@ -1,0 +1,308 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteLinks, sitePath } from '../site';
+
+const categories = [
+  'Food & Product',
+  'Brand & Lifestyle',
+  'Headshots & Portraits',
+  'Property',
+  'Stage & Performance',
+];
+
+const services = [
+  {
+    id: 'food',
+    title: 'Food & Product Photography',
+    description: 'For packaged goods, restaurants, bakeries and food brands, from menus to Amazon listings.',
+    image: '9f8b24ae55523187d5c3ce878d1149ad.jpg',
+    alt: 'Golden cookies on a plate with a green rim',
+    position: '50% 0%',
+  },
+  {
+    id: 'brand',
+    title: 'Brand & Lifestyle Photography',
+    description: 'A cohesive image library for your website, social media and marketing.',
+    image: '84401db0206deef0e6f1c172083d0905.jpg',
+    alt: 'Fitness instructor leading a class in a bright studio',
+    position: '50% 8.3661%',
+  },
+  {
+    id: 'portraits',
+    title: 'Headshots & Portraits',
+    description: 'Professional, approachable portraits for individuals and teams.',
+    image: '880a9a2ebf700bd682b7cff7fbdb72c6.jpg',
+    alt: 'Headshot of a man in a suit on a blue background',
+    position: '50% 0%',
+  },
+  {
+    id: 'property',
+    title: 'Property Photography',
+    description: 'Listing and lifestyle photography for premium homes and properties.',
+    image: 'ee699a449dab188744fb6391680707d9.jpg',
+    alt: 'Modern building with a wide canopy and glass front',
+    position: 'center',
+  },
+  {
+    id: 'stage',
+    title: 'Stage & Performance Photography',
+    description: 'Theater, dance and live productions, shot at technical or dress rehearsals.',
+    image: '6bd80e9f7b6c34a65e7613b27f035c84.jpg',
+    alt: 'Dancer in a hat crouching on a dark stage',
+    position: 'center 70%',
+  },
+];
+
+const photographs = [
+  ['2e7773bb9cc972d5d22dc5dc22cf2691.jpg', 'Slice of chocolate cake with cream on a wooden table', 'Food & Product', 'center'],
+  ['56b9eace7aadad799b10dcd10a6afffb.jpg', 'Man in a denim shirt with arms crossed outdoors', 'Portraits & Headshots', 'center 25%'],
+  ['8a5c0fbbcce371be317b03cae81a6cef.jpg', 'Group fitness class on reformers in a brick-walled studio', 'Brand & Lifestyle', 'center'],
+  ['4d52f4d5542890afb11a8830670993ba.jpg', 'Dancer in a one-arm handstand on a dark stage', 'Stage & Performance', 'center 45%'],
+  ['d8856d854f92ff05f4d2e2845c0a8d2e.jpg', 'Packaged snack product standing on a rock outdoors', 'Food & Product', 'center'],
+  ['67636b3fc8e30312b6cda5cd20ec4a2e.jpg', 'Headshot of a woman with long blonde hair on a blue background', 'Portraits & Headshots', 'center 25%'],
+  ['a0dcbab0a782ec88a2849a46b3bfeedc.jpg', 'Modern building reflected in a still pool', 'Property', 'center'],
+  ['deb7f1c958e5ee7cf1a1c8553702fcf7.jpg', 'Chef in a blue apron in a restaurant kitchen', 'Brand & Lifestyle', '70% 35%'],
+];
+
+const reasons = [
+  ['20+ years in creative', 'Two decades in media production, marketing and creative direction.'],
+  ['National Geographic CreativeWorks', 'Former Creative Director, now bringing that eye to your shoot.'],
+  ['Commercial storytelling', 'Experience in branded content that turns images into a clear message.'],
+  ['Planned for you', 'A personal consultation and creative plan for every session.'],
+];
+
+const steps = [
+  ['Discuss your project', 'Tell me what you’re creating and what the photos need to do.'],
+  ['Plan the creative direction', 'A 30-minute consultation, shot list, styling and schedule.'],
+  ['Shoot and create', 'Professional photography and lighting, on location or in studio.'],
+  ['Receive your images', 'Selected, professionally edited, high-resolution files.'],
+];
+---
+
+<SiteLayout
+  title="Home — Melissa Marks Photography"
+  description="Thoughtful, professional photography for businesses, brands and people in Maryland and Washington DC."
+  current="home"
+>
+  <section class="bg-fg px-6 pt-12 pb-16 sm:pt-20 sm:pb-30" aria-labelledby="home-heading">
+    <div class="mx-auto flex max-w-[1200px] flex-col items-center gap-10 min-[1080px]:flex-row min-[1080px]:gap-18">
+      <div class="w-full min-w-0 min-[1080px]:flex-[1_1_440px]">
+        <p class="eyebrow entrance home-hero-label">Photography · Maryland &amp; Washington DC</p>
+        <h1 id="home-heading" style="--delay: .12s" class="entrance mb-7 font-serif text-[clamp(2.75rem,7vw,5rem)] leading-none font-normal tracking-[-.01em] text-bg">
+          Photography that brings <em class="text-accent">your story</em> to life.
+        </h1>
+        <p style="--delay: .26s" class="entrance mb-8 max-w-[500px] text-[18px] leading-[1.7] text-[#aaa194] sm:mb-11">
+          Thoughtful, professional photography for businesses, brands and people. From product and food photography to brand imagery and portraits, let’s create visuals that tell your story.
+        </p>
+        <div style="--delay: .4s" class="entrance flex flex-wrap gap-3.5">
+          <a class="btn-gold rounded-[2px] px-8 py-3.5 text-[15px] leading-[normal] font-semibold tracking-normal normal-case" href={siteLinks.contact.href}>Discuss your project</a>
+          <a class="home-hero-secondary" href={siteLinks.portfolio.href}>View portfolio</a>
+        </div>
+      </div>
+      <div class="grid w-full min-w-0 grid-cols-2 grid-rows-[repeat(2,clamp(8rem,25vw,18.75rem))] gap-3 min-[1080px]:flex-[1_1_520px] min-[1080px]:grid-rows-[repeat(2,300px)]">
+        <img class="image-reveal row-span-2 block size-full object-cover object-[72%_50%]" src={sitePath('images/de8f93ce36a9c00146839abcb03ed6f5.jpg')} alt="Sliced steak with charred greens on a white plate" width="1280" height="1600" fetchpriority="high" />
+        <img class="image-reveal block size-full object-cover object-[70%_18%]" src={sitePath('images/7f5aa12998ef776f6e6a72fd58399061.jpg')} alt="Restaurant owner in a blue apron with arms crossed" width="996" height="1500" />
+        <img class="image-reveal block size-full object-cover object-[center_25%]" src={sitePath('images/66616e21bcd85d744d755ab48cd5866e.jpg')} alt="Smiling woman with curly hair in a green top" width="1316" height="1600" />
+      </div>
+    </div>
+  </section>
+
+  <div class="home-marquee overflow-hidden border-y border-[#2a2622] bg-fg py-[26px]" aria-hidden="true">
+    <div class="home-marquee-track flex w-max items-center font-serif text-[34px] leading-none whitespace-nowrap text-accent italic">
+      {[0, 1].map(() => (
+        <div class="flex items-center gap-12 pr-12">
+          {categories.map((category) => (
+            <>
+              <span>{category}</span>
+              <span class="text-[#4a4237]">✦</span>
+            </>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <section class="bg-bg2 px-6 py-16 text-center sm:py-24" aria-label="Introduction">
+    <div class="reveal mx-auto max-w-[860px]">
+      <div class="mx-auto mb-8 h-px w-12 bg-accent" aria-hidden="true"></div>
+      <p class="mb-8 font-serif text-[clamp(1.75rem,4vw,2.25rem)] leading-[1.35] text-fg">
+        Combining a background in creative direction and commercial storytelling with a hands-on approach to photography, Melissa works with businesses, brands and individuals to create thoughtful visual content.
+      </p>
+      <a class="home-more" href={siteLinks.about.href}>Meet Melissa</a>
+    </div>
+  </section>
+
+  <section class="px-6 py-16 sm:py-28" aria-labelledby="home-services">
+    <div class="mx-auto max-w-[1200px]">
+      <div class="reveal mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow">Photography services</p>
+          <h2 id="home-services" class="home-section-heading">What I photograph</h2>
+        </div>
+        <a class="home-more" href={siteLinks.services.href}>All services and pricing</a>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-x-6 gap-y-10">
+        {services.map(({ id, title, description, image, alt, position }) => (
+          <a class="reveal home-service flex flex-col gap-3 text-inherit no-underline" href={`${siteLinks.services.href}#${id}`}>
+            <div class="aspect-[4/3] overflow-hidden">
+              <img class="block size-full object-cover" src={sitePath(`images/${image}`)} alt={alt} style={{ objectPosition: position }} loading="lazy" decoding="async" />
+            </div>
+            <h3 class="font-sans mt-2 text-xl font-semibold text-fg">{title}</h3>
+            <p class="text-[15px] leading-[1.6]">{description}</p>
+            <span class="text-[15px] font-medium text-accent-ink">Explore service →</span>
+          </a>
+        ))}
+        <a class="reveal flex flex-col justify-between gap-5 bg-fg p-10 text-bg no-underline hover:bg-[#2c2824]" href={`${siteLinks.services.href}#custom`}>
+          <div>
+            <p class="mb-4 text-[13px] font-semibold tracking-[.16em] text-accent uppercase">Custom projects</p>
+            <p class="font-serif text-[32px] leading-[1.2]">Campaigns, larger productions and ongoing content partnerships.</p>
+          </div>
+          <span class="text-[15px] font-medium text-accent">Quoted individually →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-bg2 px-6 py-16 sm:py-28" aria-labelledby="home-featured-work">
+    <div class="mx-auto max-w-[1200px]">
+      <div class="reveal mb-12 flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <p class="eyebrow">Featured work</p>
+          <h2 id="home-featured-work" class="home-section-heading">Selected photography</h2>
+        </div>
+        <a class="home-more" href={siteLinks.portfolio.href}>View full portfolio</a>
+      </div>
+      <div class="grid auto-rows-[300px] grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-3">
+        {photographs.map(([image, alt, caption, position]) => (
+          <figure class="reveal motion-photo relative overflow-hidden">
+            <img class="block size-full object-cover" src={sitePath(`images/${image}`)} alt={alt} style={{ objectPosition: position }} loading="lazy" decoding="async" />
+            <figcaption class="absolute bottom-0 left-0 bg-bg px-3.5 py-2 text-[13px] font-medium text-fg">{caption}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 py-16 sm:py-28" aria-labelledby="home-why-melissa">
+    <div class="mx-auto flex max-w-[1200px] flex-col gap-10 min-[1020px]:flex-row min-[1020px]:gap-16">
+      <div class="reveal min-w-0 min-[1020px]:flex-[1_1_380px]">
+        <p class="eyebrow">Why work with Melissa</p>
+        <h2 id="home-why-melissa" class="home-section-heading mb-6">A creative director behind the camera</h2>
+        <p class="text-[17px] leading-[1.7]">Beautiful images are only part of the job. Your photos also have to work on your website, your products and your marketing.</p>
+      </div>
+      <div class="grid min-w-0 gap-x-8 gap-y-10 sm:grid-cols-2 min-[1020px]:flex-[1_1_520px]">
+        {reasons.map(([title, description]) => (
+          <div class="reveal min-w-0 border-t border-accent pt-5">
+            <h3 class="font-sans mb-2 text-[18px] font-semibold text-fg">{title}</h3>
+            <p class="text-[15px] leading-[1.6]">{description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-bg2 px-6 py-16 sm:py-28" aria-labelledby="home-steps">
+    <div class="mx-auto max-w-[1200px]">
+      <div class="reveal mb-12">
+        <p class="eyebrow">How it works</p>
+        <h2 id="home-steps" class="home-section-heading">Four simple steps</h2>
+      </div>
+      <ol class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-6" role="list">
+        {steps.map(([title, description], index) => (
+          <li class="reveal bg-card p-8">
+            <p class="mb-4 font-serif text-[44px] leading-none text-accent-ink" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
+            <h3 class="font-sans mb-2 text-[18px] font-semibold text-fg">{title}</h3>
+            <p class="text-[15px] leading-[1.6]">{description}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-fg px-6 py-20 text-center sm:py-30" aria-labelledby="home-contact">
+    <div class="reveal mx-auto max-w-[760px]">
+      <div class="mx-auto mb-8 h-px w-12 bg-accent" aria-hidden="true"></div>
+      <h2 id="home-contact" class="mb-5 font-serif text-[clamp(2.5rem,6vw,3.5rem)] leading-[1.08] font-normal tracking-[-.01em] text-bg">Have a project in mind?</h2>
+      <p class="mb-9 text-[18px] leading-[1.65] text-[#aaa194]">Let’s talk about what you’re creating and how photography can help bring it to life.</p>
+      <a class="btn-gold rounded-[2px] px-8 py-3.5 text-[15px] leading-[normal] font-semibold tracking-normal normal-case" href={siteLinks.contact.href}>Start a project</a>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .home-section-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(2.35rem, 5vw, 3.25rem);
+    font-weight: 400;
+    line-height: 1.08;
+    letter-spacing: -.01em;
+    color: var(--fg);
+  }
+
+  .home-hero-label {
+    color: var(--accent);
+  }
+
+  .home-hero-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 48px;
+    padding: 18px clamp(1.375rem, 4vw, 2.125rem);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: normal;
+    letter-spacing: .18em;
+    text-align: center;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
+
+  .home-hero-secondary {
+    border: 1px solid #5a5249;
+    color: var(--bg);
+  }
+
+  .home-hero-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .home-more {
+    width: fit-content;
+    border-bottom: 1px solid var(--accent);
+    padding-bottom: 4px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    color: var(--accent-ink);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: color .4s, background-size .4s;
+  }
+
+  .home-more:hover {
+    background-size: 100% 1px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .home-marquee-track {
+      animation: home-scroll 48s linear infinite;
+    }
+
+    .home-marquee:hover .home-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .home-service img {
+      transition: transform 1.4s cubic-bezier(.2, .7, .2, 1), filter .8s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .home-service:hover img { transform: scale(1.015); filter: brightness(1.05); }
+  }
+
+  @keyframes home-scroll {
+    to { transform: translateX(-50%); }
+  }
+</style>

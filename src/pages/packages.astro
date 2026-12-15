@@ -1,0 +1,336 @@
+---
+import ServicePageIntro from "../components/ServicePageIntro.astro";
+import { photographyCategories, type PhotographyCategory } from "../data/photography-categories";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { siteLinks } from "../site";
+
+const packageInclusions = [
+  "30-minute pre-shoot consultation and creative planning",
+  "Professional photography and lighting",
+  "Image selection and professional editing",
+  "High-resolution digital image delivery",
+  "Website and organic social media use for one year, or as agreed",
+  "Usage rights can be negotiated; Melissa keeps the copyright",
+];
+
+interface Package {
+  name: string;
+  price: string;
+  rate: string;
+  features: string[];
+}
+
+interface PackageGroup {
+  description: string;
+  packages: Package[];
+  note?: string;
+}
+
+const packageGroups: Record<PhotographyCategory, PackageGroup> = {
+  food: {
+    description: "For packaged goods, restaurants, food brands, bakeries and independent businesses.",
+    packages: [
+      {
+        name: "Small Product Session",
+        rate: "Starting at",
+        price: "$850",
+        features: ["Up to 3 hours of shooting", "One primary setup", "Up to 8 finished images"],
+      },
+      {
+        name: "Half-Day Production",
+        rate: "Starting at",
+        price: "$1,600",
+        features: ["Up to 4 hours of shooting", "Multiple setups", "Up to 15 finished images"],
+      },
+      {
+        name: "Full-Day Production",
+        rate: "Starting at",
+        price: "$2,800",
+        features: ["Up to 8 hours of shooting", "Multiple products, looks and setups", "Up to 30 finished images"],
+      },
+    ],
+    note: "Custom estimates are available for larger product collections, styled food shoots and campaign photography.",
+  },
+  brand: {
+    description: "For small businesses, entrepreneurs, hospitality, makers and creative professionals.",
+    packages: [
+      {
+        name: "Brand Session",
+        rate: "Package",
+        price: "$500",
+        features: ["Up to 2 hours", "One location", "15 finished images"],
+      },
+      {
+        name: "Half-Day Brand Production",
+        rate: "Package",
+        price: "$1,000",
+        features: ["Up to 4 hours", "25 finished images"],
+      },
+      {
+        name: "Full-Day Brand Production",
+        rate: "Package",
+        price: "$2,000",
+        features: ["Up to 8 hours", "40 finished images"],
+      },
+    ],
+    note: "Ideal for websites, social media, marketing materials and building a cohesive image library.",
+  },
+  portraits: {
+    description: "Professional, approachable portraits for individuals and teams.",
+    packages: [
+      {
+        name: "Individual Headshot",
+        rate: "Package",
+        price: "$375",
+        features: ["Up to 45 minutes", "One location", "One professionally retouched final image"],
+      },
+      {
+        name: "Personal Branding Portraits",
+        rate: "Half day, starting at",
+        price: "$500",
+        features: ["Multiple looks", "Environmental portraits", "A curated selection of finished images"],
+      },
+      {
+        name: "Corporate Team Headshots",
+        rate: "Starting at",
+        price: "$1,000",
+        features: ["On-location setup and lighting", "Per-person pricing based on headcount and scheduling"],
+      },
+    ],
+    note: "Add-on: additional retouched images, $65 each.",
+  },
+  property: {
+    description: "Listing and lifestyle photography for property owners and related businesses.",
+    packages: [
+      {
+        name: "Listing Photography + Lifestyle Details",
+        rate: "Starting at",
+        price: "$550",
+        features: ["Listing photography", "Lifestyle detail images"],
+      },
+      {
+        name: "Half-Day Photography + Property Marketing Package",
+        rate: "Starting at",
+        price: "$750",
+        features: ["Half-day shoot", "Property marketing package"],
+      },
+      {
+        name: "Full-Day Luxury Property Photography",
+        rate: "Starting at",
+        price: "$1,000",
+        features: ["Full-day shoot", "For luxury properties"],
+      },
+    ],
+  },
+  stage: {
+    description: "For theaters, dance companies, performing arts organizations, schools and live productions.",
+    packages: [
+      {
+        name: "Theater / Musical Production",
+        rate: "Starting at",
+        price: "$750",
+        features: ["Full performance coverage, about 2–3 hours", "40–60 professionally edited images", "Usually shot at tech or dress rehearsal"],
+      },
+      {
+        name: "Dance Performance",
+        rate: "Starting at",
+        price: "$850",
+        features: ["Full performance coverage, about 2–3 hours", "50–75 professionally edited images", "Usually shot at tech or dress rehearsal"],
+      },
+    ],
+  },
+};
+
+const process = [
+  {
+    title: "Alignment meetings",
+    description: "We talk through your brand, your products and where the images will live.",
+  },
+  {
+    title: "Photography approach",
+    description: "A written plan for the look: lighting, props, colors and angles, shared before the shoot.",
+  },
+  {
+    title: "Sourcing and shoot",
+    description: "Materials, scheduling and shoot management are handled for you.",
+  },
+  {
+    title: "Editing and delivery",
+    description: "Editing, retouching and files in the sizes and formats you need.",
+  },
+];
+
+const questions = [
+  {
+    question: "Who owns the photos?",
+    answer: "Melissa keeps the copyright, as is standard in the industry. You get usage rights for your business website and organic social media for one year, or as written in your project agreement. Wider usage can be negotiated.",
+  },
+  {
+    question: "Are these final prices?",
+    answer: "Most prices are starting points. Your final quote depends on the number of products, looks, locations and any production costs. Larger collections and campaigns get a custom estimate.",
+  },
+  {
+    question: "What could cost extra?",
+    answer: "When a project needs them: studio rental, props, food styling, models, assistants and special equipment.",
+  },
+  {
+    question: "When do you photograph performances?",
+    answer: "Usually at the technical or dress rehearsal, so the photos do not disturb your audience.",
+  },
+  {
+    question: "Can I get more headshot images?",
+    answer: "Yes. Each additional retouched image is $65.",
+  },
+];
+---
+
+<SiteLayout
+  title="Packages and pricing — Melissa Marks Photography"
+  description="See what’s included and find your starting price for food, brand, headshot, property and performance photography."
+  current="packages"
+>
+  <ServicePageIntro label="Packages & pricing" heading="Find the right package for your project">
+    Clear starting points for every kind of shoot. Every project begins with a 30-minute consultation, and custom estimates are available for larger work.
+  </ServicePageIntro>
+
+  <section class="bg-bg2 px-5 py-10 sm:px-6 md:py-14" aria-labelledby="inclusions-title">
+    <div class="wrap flex flex-wrap gap-x-16 gap-y-8">
+      <div class="reveal min-w-0 flex-[1_1_260px]">
+        <h2 id="inclusions-title" class="font-sans eyebrow mb-4">In every package</h2>
+        <p class="font-serif text-[30px] leading-[1.2] text-fg">Planning, shooting, editing and delivery.</p>
+      </div>
+      <ul class="reveal grid min-w-0 flex-[2_1_520px] grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-x-8 gap-y-3.5 text-[15px] leading-[1.55] text-[#3d3935]">
+        {packageInclusions.map(item => <li class="border-t border-accent pt-3">{item}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  {photographyCategories.map(({ id, heading }, index) => {
+    const group = packageGroups[id];
+    return (
+      <section id={id} class="scroll-mt-6 px-5 pt-16 sm:px-6 md:pt-24" aria-labelledby={`${id}-title`}>
+        <div class="wrap">
+          <div class="reveal">
+            <p class="eyebrow mb-4">{String(index + 1).padStart(2, "0")}</p>
+            <h2
+              id={`${id}-title`}
+              class="mb-3 font-serif text-[clamp(2.25rem,5vw,2.75rem)] leading-[1.1] font-normal tracking-[-0.01em] text-fg"
+            >{heading}</h2>
+            <p class="mb-9 max-w-[640px] leading-[1.6] text-muted">{group.description}</p>
+          </div>
+          <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-5">
+            {group.packages.map(({ name, price, rate, features }) => (
+              <div class="reveal">
+                <article class="package-card flex h-full flex-col gap-4 border border-line bg-card p-6 sm:p-8">
+                  <h3 class="font-sans text-[19px] leading-[1.3] font-semibold text-fg">{name}</h3>
+                  <p class="font-serif text-5xl leading-none text-fg">
+                    <span class="mb-1.5 block font-sans text-xs leading-none font-semibold tracking-[.12em] text-accent-ink uppercase">{rate}</span>
+                    {price}
+                  </p>
+                  <ul class="flex flex-1 flex-col gap-2 border-t border-line pt-4 text-[15px] leading-[1.5] text-muted">
+                    {features.map(feature => <li>{feature}</li>)}
+                  </ul>
+                  <a
+                    class="btn-ghost justify-center text-center"
+                    href={`${siteLinks.contact.href}?service=${id}&package=${encodeURIComponent(name)}`}
+                    aria-label={`Book this package: ${name}`}
+                  >Book this package</a>
+                </article>
+              </div>
+            ))}
+          </div>
+          {group.note && <p class="reveal mt-5 text-sm leading-[1.6] text-[#6f6860]">{group.note}</p>}
+        </div>
+      </section>
+    );
+  })}
+
+  <section id="custom" class="scroll-mt-6 px-5 pt-16 sm:px-6 md:pt-28" aria-labelledby="custom-title">
+    <div class="wrap bg-fg p-7 sm:p-10 lg:p-14">
+      <div class="reveal">
+        <p class="mb-4 text-[13px] font-semibold tracking-[.16em] text-accent uppercase">06 · Custom projects</p>
+        <h2
+          id="custom-title"
+          class="mb-4 max-w-[760px] font-serif text-[clamp(2.25rem,5vw,2.75rem)] leading-[1.1] font-normal tracking-[-0.01em] text-bg"
+        >Every brand has different needs</h2>
+        <p class="mb-12 max-w-[720px] leading-[1.65] text-[#aaa194]">
+          Larger productions, advertising campaigns, packaging, extended licensing, additional locations and ongoing content partnerships are quoted individually.
+        </p>
+      </div>
+
+      <p class="reveal mb-5 text-[13px] font-semibold tracking-[.16em] text-accent uppercase">How a custom project works</p>
+      <ol class="mb-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-8">
+        {process.map(({ title, description }, index) => (
+          <li class="reveal border-t border-[#4a4237] pt-[18px]">
+            <p class="mb-2.5 font-serif text-4xl leading-none text-accent" aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
+            <h3 class="font-sans mb-1.5 text-[17px] font-semibold text-bg">{title}</h3>
+            <p class="text-[15px] leading-[1.6] text-[#aaa194]">{description}</p>
+          </li>
+        ))}
+      </ol>
+
+      <div class="reveal mb-10 flex flex-wrap gap-8 bg-[#26231f] p-6 sm:p-8">
+        <div class="min-w-0 flex-[2_1_360px]">
+          <h3 class="font-sans mb-2 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">Example project</h3>
+          <p class="leading-[1.65] text-[#e6dfd4]">A new website carousel for an organic snack brand: two images for each of 19 products, 38 images in total, delivered as 2000 × 2000 PNG files.</p>
+        </div>
+        <div class="min-w-0 flex-[1_1_220px]">
+          <h3 class="font-sans mb-2 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">Production services</h3>
+          <p class="text-[15px] leading-[1.7] text-[#aaa194]">Campaign creative direction, pre-production, casting and location sourcing, at a negotiated rate.</p>
+        </div>
+        <div class="min-w-0 flex-[1_1_220px]">
+          <h3 class="font-sans mb-2 text-[13px] font-semibold tracking-[.12em] text-accent uppercase">Possible extra costs</h3>
+          <p class="text-[15px] leading-[1.7] text-[#aaa194]">Studio rental, props, food styling, models, assistants and special equipment, when needed.</p>
+        </div>
+      </div>
+      <a class="btn-gold reveal" href={`${siteLinks.contact.href}?service=custom`}>Request a custom quote</a>
+    </div>
+  </section>
+
+  <section class="px-5 py-16 sm:px-6 md:py-28" aria-labelledby="questions-title">
+    <div class="wrap flex flex-wrap gap-x-16 gap-y-8 md:gap-y-12">
+      <div class="reveal min-w-0 flex-[1_1_300px]">
+        <p class="eyebrow mb-4">Questions</p>
+        <h2
+          id="questions-title"
+          class="font-serif text-[clamp(2.25rem,5vw,2.75rem)] leading-[1.1] font-normal tracking-[-0.01em] text-fg"
+        >Good to know</h2>
+      </div>
+      <div class="reveal min-w-0 flex-[2_1_560px] border-t border-line">
+        {questions.map(({ question, answer }) => (
+          <details class="border-b border-line py-5 open:[&_summary]:text-accent-ink">
+            <summary class="min-h-7 cursor-pointer text-lg font-medium text-fg transition-colors hover:text-accent-ink">{question}</summary>
+            <p class="mt-3 text-[15px] leading-[1.65] text-muted">{answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-fg px-5 py-16 text-center sm:px-6 md:py-28" aria-labelledby="choose-title">
+    <div class="reveal mx-auto max-w-[720px]">
+      <div class="mx-auto mb-8 h-px w-12 bg-accent" aria-hidden="true"></div>
+      <h2
+        id="choose-title"
+        class="mb-5 font-serif text-[clamp(2.25rem,5vw,3.25rem)] leading-[1.08] font-normal tracking-[-0.01em] text-bg"
+      >Not sure which package fits?</h2>
+      <p class="mb-9 text-lg leading-[1.65] text-[#aaa194]">Tell me about your project, and I will suggest the right option.</p>
+      <a class="btn-gold" href={siteLinks.contact.href}>Discuss your project</a>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .package-card {
+      transition:
+        transform .6s cubic-bezier(.2, .7, .2, 1),
+        box-shadow .6s cubic-bezier(.2, .7, .2, 1);
+    }
+
+    .package-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 28px 56px -28px rgb(20 18 16 / .4);
+    }
+  }
+</style>

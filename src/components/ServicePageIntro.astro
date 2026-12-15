@@ -1,0 +1,31 @@
+---
+import { photographyCategories } from "../data/photography-categories";
+
+interface Props {
+  label: string;
+  heading: string;
+}
+
+const { label, heading } = Astro.props;
+---
+
+<section class="px-5 pt-14 pb-9 sm:px-6 md:pt-22 md:pb-14">
+  <div class="wrap">
+    <p class="eyebrow entrance mb-4">{label}</p>
+    <h1
+      class="entrance mb-6 max-w-[900px] font-serif text-[clamp(2.75rem,7vw,4.25rem)] leading-[1.04] font-normal tracking-[-0.01em] text-fg"
+      style="--delay: .12s"
+    >{heading}</h1>
+    <p class="entrance mb-10 max-w-[680px] text-lg leading-[1.65] text-muted" style="--delay: .26s">
+      <slot />
+    </p>
+    <nav class="entrance flex flex-wrap gap-2.5" aria-label={`Explore ${label.toLowerCase()}`} style="--delay: .4s">
+      {[...photographyCategories, { id: "custom", label: "Custom projects" }].map(({ id, label }) => (
+        <a
+          href={`#${id}`}
+          class="inline-flex min-h-11 items-center rounded-full border border-line px-[18px] py-2.5 text-xs tracking-[.18em] text-[#3d3935] uppercase transition-colors hover:border-accent-ink hover:text-accent-ink focus-visible:border-accent-ink"
+        >{label}</a>
+      ))}
+    </nav>
+  </div>
+</section>

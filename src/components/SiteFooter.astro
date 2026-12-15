@@ -1,0 +1,41 @@
+---
+import { email, instagram, phone, siteLinks, siteName, type SitePage } from '../site';
+
+interface Props {
+  current: SitePage;
+}
+
+const { current } = Astro.props;
+const footerItems: Record<SitePage, SitePage[]> = {
+  home: ['services', 'portfolio', 'about', 'packages'],
+  services: ['home', 'portfolio', 'about', 'packages'],
+  packages: ['home', 'services', 'portfolio'],
+  portfolio: ['home', 'services', 'about', 'packages'],
+  about: ['home', 'services', 'portfolio', 'packages'],
+  contact: ['home', 'services', 'portfolio', 'packages'],
+};
+const border = ['home', 'about', 'packages'].includes(current);
+---
+
+<footer class:list={['bg-fg px-5 py-10 text-sm text-[#aaa194] sm:px-6', border && 'border-t border-[#2a2622]']}>
+  <div class="wrap flex flex-wrap items-center justify-between gap-6">
+    <p class="font-serif text-[22px] text-bg">{siteName}</p>
+    <p>
+      Maryland &amp; Washington DC ·
+      <a href={`mailto:${email}`} class="inline-block text-accent hover:underline">{email}</a> ·
+      <a href={phone.href} class="inline-block text-accent hover:underline">{phone.label}</a>
+    </p>
+    <nav aria-label="Footer navigation" class="flex flex-wrap gap-x-5 gap-y-3">
+      {footerItems[current].map((page) => (
+        <a href={siteLinks[page].href} class="text-[#d9d2c7] hover:text-accent">{siteLinks[page].label}</a>
+      ))}
+      <a href={instagram} class="text-accent hover:underline">Instagram</a>
+    </nav>
+  </div>
+</footer>
+
+<style>
+  a:focus-visible {
+    outline-color: var(--accent);
+  }
+</style>

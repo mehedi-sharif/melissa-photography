@@ -1,0 +1,417 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { siteLinks } from "../site";
+
+const email = "melissajomarks@gmail.com";
+
+const questions: { key: string; title: string; choices: { label: string; service?: string }[] }[] = [
+  {
+    key: "service",
+    title: "What would you like photographed?",
+    choices: [
+      { label: "Food + Product", service: "food" },
+      { label: "Brand + Lifestyle", service: "brand" },
+      { label: "Headshots + Portraits", service: "portraits" },
+      { label: "Property", service: "property" },
+      { label: "Stage + Performance", service: "stage" },
+      { label: "Custom project", service: "custom" },
+      { label: "Not sure yet" },
+    ],
+  },
+  {
+    key: "use",
+    title: "Where will the photos be used?",
+    choices: [
+      { label: "Website" },
+      { label: "Social media" },
+      { label: "Amazon or online store" },
+      { label: "Menus, packaging or print" },
+      { label: "Advertising campaign" },
+      { label: "Not sure yet" },
+    ],
+  },
+  {
+    key: "timing",
+    title: "When do you need the photos?",
+    choices: [
+      { label: "Within 2 weeks" },
+      { label: "Within a month" },
+      { label: "In 1–3 months" },
+      { label: "Later than 3 months" },
+      { label: "Flexible" },
+    ],
+  },
+  {
+    key: "location",
+    title: "Where is the shoot?",
+    choices: [
+      { label: "Maryland" },
+      { label: "Washington DC" },
+      { label: "Somewhere else" },
+      { label: "Not sure yet" },
+    ],
+  },
+  {
+    key: "budget",
+    title: "What budget do you have in mind?",
+    choices: [
+      { label: "I have a budget in mind" },
+      { label: "I’d like a quote" },
+      { label: "My budget is flexible" },
+      { label: "Not sure yet" },
+    ],
+  },
+  {
+    key: "source",
+    title: "How did you find Melissa?",
+    choices: [
+      { label: "Google" },
+      { label: "Instagram" },
+      { label: "LinkedIn" },
+      { label: "Referral" },
+      { label: "Other" },
+    ],
+  },
+];
+
+const total = questions.length + 1;
+const description = "Share a few details about what you’re creating. I read every inquiry personally and reply to plan next steps.";
+const stepHeading = "mb-2.5 font-serif text-[clamp(2rem,4vw,2.5rem)] leading-[1.1] font-normal tracking-[-.01em] text-fg";
+const sideHeading = "mb-1.5 font-sans text-[13px] font-semibold tracking-[.12em] text-accent-ink uppercase";
+const stepHint = "mb-7 text-[15px] text-[#6f6860]";
+---
+
+<SiteLayout title="Start a project — Melissa Marks Photography" description={description} current="contact">
+  <section class="px-6 pt-14 pb-16 sm:pt-20 sm:pb-28">
+    <div class="wrap flex flex-col gap-12 lg:flex-row lg:gap-[72px]">
+      <div class="min-w-0 lg:grow lg:basis-[340px]">
+        <p class="eyebrow entrance mb-4">Start a project</p>
+        <h1 class="entrance mb-6 font-serif text-[clamp(2.75rem,6vw,3.75rem)] leading-[1.04] font-normal tracking-[-.01em] text-fg" style="--delay: .12s">
+          Let’s talk about your project
+        </h1>
+        <p class="entrance mb-10 text-[17px] leading-[1.7]" style="--delay: .26s">{description}</p>
+
+        <div class="entrance grid gap-7 border-t border-accent pt-7 text-base leading-[1.6] text-fg" style="--delay: .4s">
+          <div>
+            <h2 class={sideHeading}>Email</h2>
+            <p><a class="contact-link wrap-anywhere" href={`mailto:${email}`}>{email}</a></p>
+          </div>
+          <div>
+            <h2 class={sideHeading}>Phone</h2>
+            <p><a class="contact-link" href="tel:+12023292645">202-329-2645</a></p>
+          </div>
+          <div>
+            <h2 class={sideHeading}>Service area</h2>
+            <p>Maryland &amp; Washington DC</p>
+          </div>
+          <div>
+            <h2 class={sideHeading}>Instagram</h2>
+            <p><a class="contact-link" href="https://instagram.com/melissamarksphoto">@melissamarksphoto</a></p>
+          </div>
+          <div>
+            <a class="btn-solid max-w-full" href="tel:+12023292645">Call to book a consultation</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="entrance min-w-0 bg-bg2 p-6 sm:p-12 lg:grow lg:basis-[560px]" style="--delay: .26s">
+        <div data-inquiry data-email={email} hidden>
+          <div data-inquiry-steps class="flex flex-col gap-8 sm:min-h-[520px]">
+            <div>
+              <div class="mb-2 flex min-h-11 items-center justify-between gap-4">
+                <p class="text-[13px] font-semibold tracking-[.12em] text-accent-ink uppercase" data-inquiry-count>
+                  Question 1 of {total}
+                </p>
+                <button
+                  type="button"
+                  class="min-h-11 cursor-pointer px-1 py-2 text-sm text-[#3d3935] hover:text-accent-ink"
+                  data-inquiry-back
+                  hidden
+                >
+                  ← Back
+                </button>
+              </div>
+              <div
+                class="h-0.5 bg-line"
+                role="progressbar"
+                aria-label="Inquiry progress"
+                aria-valuemin="0"
+                aria-valuemax={total}
+                aria-valuenow="1"
+                data-inquiry-progress
+              >
+                <div class="progress-fill h-full bg-accent-ink motion-safe:transition-[width] motion-safe:duration-300" style={`width: ${100 / total}%`}></div>
+              </div>
+            </div>
+
+            {questions.map(({ key, title, choices }, index) => (
+              <div
+                class="inquiry-panel"
+                data-inquiry-step
+                data-question={title}
+                role="group"
+                aria-labelledby={`question-${key}`}
+                hidden={index !== 0}
+              >
+                <h2 id={`question-${key}`} class={stepHeading} tabindex="-1">{title}</h2>
+                <p class={stepHint}>Choose one to continue.</p>
+                {index === 0 && (
+                  <p class="mb-4 text-sm font-medium text-fg" data-inquiry-package hidden></p>
+                )}
+                <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,220px),1fr))] gap-3">
+                  {choices.map(({ label, service }, optionIndex) => (
+                    <button
+                      type="button"
+                      class="inquiry-choice group flex min-h-14 w-full cursor-pointer items-center gap-3.5 rounded-xs border border-[#cfc4b3] bg-[#f9f5ee] px-[18px] py-3 text-left text-base text-fg hover:border-accent-ink aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
+                      data-answer={label}
+                      data-service={service}
+                      aria-pressed="false"
+                    >
+                      <span aria-hidden="true" class="grid size-[26px] shrink-0 place-items-center rounded-xs border border-[#cfc4b3] text-xs font-semibold text-accent-ink group-aria-pressed:border-accent group-aria-pressed:text-accent">
+                        {String.fromCharCode(65 + optionIndex)}
+                      </span>
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+            ))}
+
+            <form
+              class="inquiry-panel"
+              aria-labelledby="question-details"
+              action={`mailto:${email}`}
+              method="post"
+              enctype="text/plain"
+              data-inquiry-step
+              data-inquiry-form
+              hidden
+            >
+              <h2 id="question-details" class={stepHeading} tabindex="-1">Last step: where should Melissa reply?</h2>
+              <p class={stepHint}>Your answers are saved for this inquiry. Just add your details.</p>
+              <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,220px),1fr))] gap-[22px]">
+                <label class="inquiry-label">
+                  Name *
+                  <input type="text" name="Name" required autocomplete="name" />
+                </label>
+                <label class="inquiry-label">
+                  Email *
+                  <input type="email" name="Email" required autocomplete="email" />
+                </label>
+                <label class="inquiry-label">
+                  <span>Phone <span class="font-normal text-[#6f6860]">(optional)</span></span>
+                  <input type="tel" name="Phone" autocomplete="tel" />
+                </label>
+                <label class="inquiry-label">
+                  <span>Business / organization <span class="font-normal text-[#6f6860]">(optional)</span></span>
+                  <input type="text" name="Business / organization" autocomplete="organization" />
+                </label>
+                <label class="inquiry-label col-span-full">
+                  <span>Anything else? <span class="font-normal text-[#6f6860]">(optional)</span></span>
+                  <textarea rows="3" name="Anything else?" placeholder="A few words about your project"></textarea>
+                </label>
+              </div>
+              <div class="mt-7 flex flex-wrap items-center gap-5">
+                <button type="submit" class="inquiry-send min-h-12 cursor-pointer rounded-xs bg-fg px-8 py-3.5 text-[15px] font-medium text-bg hover:bg-accent-ink">
+                  Open email draft
+                </button>
+                <p class="text-[13px] text-[#6f6860]">* Required</p>
+              </div>
+            </form>
+          </div>
+
+          <div class="inquiry-panel flex flex-col items-start gap-4 py-8 sm:py-12" data-inquiry-ready hidden>
+            <div class="h-px w-12 bg-accent"></div>
+            <h2 class="font-serif text-[clamp(2.25rem,4.5vw,2.75rem)] leading-[1.1] font-normal tracking-[-.01em] text-fg" tabindex="-1">
+              Your inquiry is ready to email.
+            </h2>
+            <p class="max-w-[480px] text-[17px] leading-[1.7]">
+              Review and send the draft in your email app. If the draft did not open, use the link below to try again.
+            </p>
+            <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <a class="btn-solid" href={`mailto:${email}`} data-inquiry-draft>Open email draft</a>
+              <button class="contact-link min-h-11 cursor-pointer text-sm text-fg" type="button" data-inquiry-edit>Edit inquiry</button>
+            </div>
+            <a class="contact-link flex min-h-11 items-center text-sm text-fg" href={siteLinks.portfolio.href}>Explore the portfolio</a>
+          </div>
+        </div>
+
+        <noscript>
+          <h2 class={stepHeading}>Tell Melissa about your project</h2>
+          <p class="mb-6 leading-[1.7]">Share what you need photographed and when you need the photos.</p>
+          <a class="btn-solid" href={`mailto:${email}`}>Email your inquiry</a>
+        </noscript>
+      </div>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .contact-link {
+    text-decoration: underline;
+    text-decoration-color: transparent;
+    text-underline-offset: .24em;
+    transition: color .4s, text-decoration-color .4s;
+  }
+
+  .contact-link:hover {
+    color: var(--accent-ink);
+    text-decoration-color: currentColor;
+  }
+
+  .inquiry-label {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    color: #3d3935;
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .inquiry-label :is(input, textarea) {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid #cfc4b3;
+    border-radius: 2px;
+    background: #f9f5ee;
+    color: var(--fg);
+    font-size: 16px;
+    font-weight: 400;
+  }
+
+  .inquiry-label textarea::placeholder {
+    color: #6f6860;
+  }
+
+  .inquiry-label textarea {
+    resize: vertical;
+  }
+
+  .inquiry-choice,
+  .inquiry-send {
+    transition: background-color .4s, border-color .4s, color .4s;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .inquiry-panel:not([hidden]) {
+      animation: inquiry-panel-in .45s cubic-bezier(.2, .7, .2, 1) both;
+    }
+  }
+
+  @keyframes inquiry-panel-in {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: none; }
+  }
+</style>
+
+<script>
+  const inquiry = document.querySelector<HTMLElement>("[data-inquiry]");
+
+  if (inquiry) {
+    const steps = inquiry.querySelector<HTMLElement>("[data-inquiry-steps]")!;
+    const count = inquiry.querySelector<HTMLElement>("[data-inquiry-count]")!;
+    const progress = inquiry.querySelector<HTMLElement>("[data-inquiry-progress]")!;
+    const progressFill = progress.querySelector<HTMLElement>(".progress-fill")!;
+    const back = inquiry.querySelector<HTMLButtonElement>("[data-inquiry-back]")!;
+    const form = inquiry.querySelector<HTMLFormElement>("[data-inquiry-form]")!;
+    const ready = inquiry.querySelector<HTMLElement>("[data-inquiry-ready]")!;
+    const draft = inquiry.querySelector<HTMLAnchorElement>("[data-inquiry-draft]")!;
+    const edit = inquiry.querySelector<HTMLButtonElement>("[data-inquiry-edit]")!;
+    const packageLine = inquiry.querySelector<HTMLElement>("[data-inquiry-package]")!;
+    const panels = [...inquiry.querySelectorAll<HTMLElement>("[data-inquiry-step]")];
+    const answers = new Map<string, string>();
+    const params = new URLSearchParams(window.location.search);
+    const packageName = params.get("package")?.replace(/\s+/g, " ").trim().slice(0, 120);
+    const service = params.get("service");
+    let current = 0;
+
+    function focusHeading(panel: HTMLElement) {
+      const heading = panel.querySelector<HTMLElement>("h2")!;
+      heading.focus({ preventScroll: true });
+      heading.scrollIntoView({ block: "nearest" });
+    }
+
+    function showStep(index: number, focus = true) {
+      current = index;
+      for (const [panelIndex, panel] of panels.entries()) {
+        panel.hidden = panelIndex !== index;
+      }
+      const step = index + 1;
+      count.textContent = `Question ${step} of ${panels.length}`;
+      back.hidden = index === 0;
+      progress.setAttribute("aria-valuenow", String(step));
+      progressFill.style.width = `${100 * step / panels.length}%`;
+
+      if (focus) focusHeading(panels[index]);
+    }
+
+    function selectAnswer(button: HTMLButtonElement) {
+      const panel = panels[current];
+      const question = panel.dataset.question;
+      const answer = button.dataset.answer;
+
+      if (!question || !answer) return;
+
+      answers.set(question, answer);
+      for (const option of panel.querySelectorAll("[data-answer]")) {
+        option.setAttribute("aria-pressed", String(option === button));
+      }
+    }
+
+    for (const button of inquiry.querySelectorAll<HTMLButtonElement>("[data-answer]")) {
+      if (service && service === button.dataset.service) {
+        selectAnswer(button);
+      }
+      button.addEventListener("click", () => {
+        selectAnswer(button);
+        showStep(current + 1);
+      });
+    }
+
+    if (packageName) {
+      packageLine.textContent = `Package: ${packageName}`;
+      packageLine.hidden = false;
+    }
+
+    back.addEventListener("click", () => showStep(Math.max(0, current - 1)));
+
+    form.addEventListener("submit", (event) => {
+      event.preventDefault();
+
+      const fields = [...new FormData(form).entries()]
+        .map(([label, value]) => [label, String(value).trim()])
+        .filter(([, value]) => value);
+      const questions = panels.flatMap((panel) => {
+        const question = panel.dataset.question;
+        return question ? [`${question} ${answers.get(question) ?? ""}`] : [];
+      });
+      const body = [
+        "Hi Melissa,",
+        "",
+        "I’d like to talk about a photography project.",
+        "",
+        ...(packageName ? [`Package: ${packageName}`, ""] : []),
+        ...questions,
+        "",
+        ...fields.map(([label, value]) => `${label}: ${value}`),
+      ].join("\r\n");
+      const url = `mailto:${inquiry.dataset.email}?subject=${encodeURIComponent("Photography project inquiry")}&body=${encodeURIComponent(body)}`;
+
+      draft.href = url;
+      steps.hidden = true;
+      ready.hidden = false;
+      focusHeading(ready);
+      window.location.assign(url);
+    });
+
+    edit.addEventListener("click", () => {
+      ready.hidden = true;
+      steps.hidden = false;
+      showStep(panels.length - 1);
+    });
+
+    showStep(0, false);
+    inquiry.hidden = false;
+  }
+</script>

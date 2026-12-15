@@ -1,0 +1,200 @@
+---
+import ServicePageIntro from "../components/ServicePageIntro.astro";
+import { photographyCategories, type PhotographyCategory } from "../data/photography-categories";
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { siteLinks, sitePath } from "../site";
+
+const sessionInclusions = [
+  {
+    title: "Consultation",
+    description: "A 30-minute pre-shoot consultation and creative planning.",
+  },
+  {
+    title: "Photography + lighting",
+    description: "Professional photography and lighting on the day.",
+  },
+  {
+    title: "Selection + editing",
+    description: "Image selection and professional editing.",
+  },
+  {
+    title: "High-res delivery",
+    description: "High-resolution digital images, ready to use.",
+  },
+  {
+    title: "One-year usage",
+    description: "Business website and organic social media use for one year, or as agreed.",
+  },
+];
+
+interface Service {
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
+  imageClass: string;
+  price: string;
+  description: string;
+  inquiry: string;
+  note?: string;
+}
+
+const services: Record<PhotographyCategory, Service> = {
+  food: {
+    image: "80bee15a2d02f0bfbdb68c6cb20f73d9.jpg",
+    alt: "Sliced lemons on a wooden board",
+    width: 1280,
+    height: 1600,
+    imageClass: "h-[clamp(18rem,70vw,32.5rem)]",
+    price: "$850",
+    description: "Photography for packaged goods, restaurants, food brands, bakeries and independent businesses.",
+    inquiry: "Inquire about food + product",
+    note: "Custom estimates for larger product collections, styled food shoots and campaign photography.",
+  },
+  brand: {
+    image: "deb7f1c958e5ee7cf1a1c8553702fcf7.jpg",
+    alt: "Chef in a blue apron in a restaurant kitchen",
+    width: 996,
+    height: 1500,
+    imageClass: "h-[clamp(18rem,70vw,32.5rem)] object-[70%_35%]",
+    price: "$500",
+    description: "Photography for small businesses, entrepreneurs, hospitality, makers and creative professionals. Ideal for websites, social media, marketing materials and a cohesive image library.",
+    inquiry: "Inquire about brand + lifestyle",
+  },
+  portraits: {
+    image: "0be46045bbc213322e3191bce81019fb.jpg",
+    alt: "Woman in black leaning on a leather chair in a styled room",
+    width: 1080,
+    height: 1350,
+    imageClass: "h-[clamp(20rem,85vw,35rem)] object-[center_22%]",
+    price: "$375",
+    description: "Professional, approachable portraits for individuals and teams.",
+    inquiry: "Inquire about headshots",
+  },
+  property: {
+    image: "a0dcbab0a782ec88a2849a46b3bfeedc.jpg",
+    alt: "Modern building reflected in a still pool",
+    width: 1200,
+    height: 1600,
+    imageClass: "h-[clamp(17rem,65vw,27.5rem)]",
+    price: "$550",
+    description: "Listing and lifestyle photography for property owners and related businesses.",
+    inquiry: "Inquire about property",
+  },
+  stage: {
+    image: "6bd80e9f7b6c34a65e7613b27f035c84.jpg",
+    alt: "Dancer in a hat crouching on a dark stage",
+    width: 1200,
+    height: 1600,
+    imageClass: "h-[clamp(17rem,65vw,27.5rem)] object-[center_70%]",
+    price: "$750",
+    description: "For theaters, dance companies, performing arts organizations, schools and live productions. Usually shot during technical or dress rehearsals.",
+    inquiry: "Inquire about a performance",
+  },
+};
+---
+
+<SiteLayout
+  title="Services and pricing — Melissa Marks Photography"
+  description="Photography for businesses, brands and people in Maryland and Washington DC. Explore food, brand, portrait, property and performance photography."
+  current="services"
+>
+  <ServicePageIntro label="Services" heading="Photography for businesses, brands and people">
+    Every project starts with a conversation about what you need the images to do. Every package and price is on the
+    <a href={siteLinks.packages.href} class="text-accent-ink underline underline-offset-3 hover:text-[#4f3a1c]">Packages</a>
+    page; custom estimates are available for larger projects.
+  </ServicePageIntro>
+
+  <section class="bg-bg2 px-5 py-11 sm:px-6 md:py-16" aria-labelledby="included-title">
+    <div class="wrap">
+      <h2 id="included-title" class="font-sans eyebrow reveal">Included in every session</h2>
+      <div class="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,210px),1fr))] gap-x-6 gap-y-8">
+        {sessionInclusions.map(({ title, description }) => (
+          <div class="reveal border-t border-accent pt-4">
+            <h3 class="font-sans mb-1.5 text-base font-semibold text-fg">{title}</h3>
+            <p class="text-sm leading-[1.6] text-muted">{description}</p>
+          </div>
+        ))}
+      </div>
+      <p class="reveal mt-8 text-[13px] leading-[1.6] text-[#6f6860]">
+        Usage rights can be negotiated. As is industry standard, Melissa keeps the copyright to all images.
+      </p>
+    </div>
+  </section>
+
+  {photographyCategories.map(({ id, label, heading }, index) => {
+    const service = services[id];
+    return (
+      <section id={id} class="scroll-mt-6 px-5 pt-16 sm:px-6 md:pt-26" aria-labelledby={`${id}-title`}>
+        <div class="wrap flex flex-col items-start gap-8 min-[1032px]:flex-row min-[1032px]:gap-16">
+          <figure
+            class:list={[
+              "motion-photo reveal m-0 w-full min-w-0 overflow-hidden min-[1032px]:flex-[1_1_440px]",
+              index % 2 === 1 && "min-[1032px]:order-last",
+            ]}
+          >
+            <img
+              src={sitePath(`images/${service.image}`)}
+              alt={service.alt}
+              width={service.width}
+              height={service.height}
+              loading="lazy"
+              decoding="async"
+              class:list={["block w-full object-cover", service.imageClass]}
+            />
+          </figure>
+          <div class="reveal w-full min-w-0 min-[1032px]:flex-[1_1_480px]">
+            <p class="eyebrow mb-4">{String(index + 1).padStart(2, "0")} · {label}</p>
+            <h2
+              id={`${id}-title`}
+              class="mb-4 font-serif text-[clamp(2.25rem,5vw,3rem)] leading-[1.08] font-normal tracking-[-0.01em] text-fg"
+            >{heading}</h2>
+            <p class="mb-6 text-base leading-[1.65] text-muted">{service.description}</p>
+            <p class="border-t border-line pt-5 text-base text-fg">
+              Packages from <strong class="text-2xl font-semibold leading-[1.2]">{service.price}</strong>
+            </p>
+            <p class="mt-2">
+              <a href={`${siteLinks.packages.href}#${id}`} class="text-[15px] font-medium text-accent-ink underline underline-offset-3 hover:text-[#4f3a1c]">See packages and what’s included →</a>
+            </p>
+            {service.note && <p class="mt-5 text-sm leading-[1.6] text-[#6f6860]">{service.note}</p>}
+            <a class="btn-solid mt-7" href={`${siteLinks.contact.href}?service=${id}`}>{service.inquiry}</a>
+          </div>
+        </div>
+      </section>
+    );
+  })}
+
+  <section id="custom" class="scroll-mt-6 px-5 py-16 sm:px-6 md:py-26" aria-labelledby="custom-title">
+    <div class="wrap flex flex-wrap gap-10 bg-fg p-7 sm:p-10 lg:gap-12 lg:p-14">
+      <div class="reveal min-w-0 flex-[1_1_420px]">
+        <p class="mb-4 text-[13px] font-semibold tracking-[.16em] text-accent uppercase">06 · Custom projects</p>
+        <h2
+          id="custom-title"
+          class="mb-4 font-serif text-[clamp(2.25rem,5vw,2.75rem)] leading-[1.1] font-normal tracking-[-0.01em] text-bg"
+        >Larger productions, quoted individually</h2>
+        <p class="mb-7 leading-[1.65] text-[#aaa194]">Advertising campaigns, packaging, extended licensing, additional locations and ongoing content partnerships.</p>
+        <a class="btn-gold" href={`${siteLinks.contact.href}?service=custom`}>Request a custom quote</a>
+      </div>
+      <div class="reveal flex min-w-0 flex-[1_1_320px] flex-wrap gap-8">
+        <div class="flex-[1_1_200px]">
+          <h3 class="font-sans mb-3 text-[15px] font-semibold text-bg">Creative production services</h3>
+          <ul class="text-sm leading-[1.8] text-[#aaa194]">
+            <li>Campaign creative direction</li>
+            <li>Pre-production support</li>
+            <li>Casting</li>
+            <li>Location sourcing</li>
+          </ul>
+        </div>
+        <div class="flex-[1_1_200px]">
+          <h3 class="font-sans mb-3 text-[15px] font-semibold text-bg">Possible extra expenses</h3>
+          <ul class="text-sm leading-[1.8] text-[#aaa194]">
+            <li>Studio rental · Props</li>
+            <li>Food styling · Models</li>
+            <li>Assistants</li>
+            <li>Specialized equipment</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</SiteLayout>

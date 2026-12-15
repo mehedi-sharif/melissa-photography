@@ -1,0 +1,143 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { siteLinks, sitePath } from '../site';
+
+const projects = [
+  ['Amazon-ready product imagery', 'Product photos for a small CPG food brand preparing to sell on Amazon.'],
+  ['Website launches and refreshes', 'Photography for several client websites.'],
+  ['Commercial audition photos', 'Audition photographs for an individual performer.'],
+];
+
+const approaches = [
+  ['I start with your objective', 'Every session begins with a consultation about what the images need to do for you.'],
+  ['I plan each shoot', 'Shot list, styling and schedule, planned the way a creative director plans a campaign.'],
+  ['You work with me directly', 'No agency layers: the person you talk to is the person behind the camera.'],
+];
+
+const experience = [
+  ['2020–2025', 'The Walt Disney Company / National Geographic CreativeWorks', 'Creative Director'],
+  ['2016–2020', 'Fox Broadcasting Company / National Geographic', 'Senior Creative Director, Brand Studio'],
+  ['2014–2016', 'National Geographic Channel', 'Creative Director, Ad Sales Marketing and Cause'],
+  ['2011–2014', 'Travel Channel', 'Supervising Producer, Marketing'],
+  ['2009–2010', 'Free Agent Creative, LLC', 'Freelance Writer / Producer'],
+  ['2005–2009', 'Travel Channel', 'Supervising Producer, Marketing'],
+  ['2002–2005', 'Discovery Communications', 'Associate Producer, Marketing'],
+  ['2001–2002', 'Philadelphia Films, Inc.', 'Producer / Editor'],
+  ['1999–2001', 'Roland House, Inc.', 'Assistant Editor'],
+];
+---
+
+<SiteLayout
+  title="About Melissa — Melissa Marks Photography"
+  description="Meet Melissa Marks, a photographer and creative director with more than two decades of experience in media production, marketing and branded content."
+  current="about"
+>
+  <section class="px-6 pt-12 pb-16 sm:pt-20 sm:pb-26" aria-labelledby="about-heading">
+    <div class="mx-auto flex max-w-[1200px] flex-col gap-10 min-[1020px]:flex-row min-[1020px]:items-center min-[1020px]:gap-18">
+      <img
+        class="image-reveal block h-[clamp(21rem,68vw,36.25rem)] w-full max-w-[460px] object-cover object-[center_25%] min-[1020px]:h-[580px] min-[1020px]:flex-[0_1_460px]"
+        src={sitePath('images/69a3a16b6c7c3fea9dbe17bb1ad8d7ef.jpg')}
+        alt="Portrait of Melissa Marks"
+        width="1590"
+        height="2160"
+        fetchpriority="high"
+      />
+      <div class="min-w-0 min-[1020px]:flex-[1_1_440px]">
+        <p class="eyebrow entrance">About Melissa</p>
+        <h1 id="about-heading" class="entrance mb-7 font-serif text-[clamp(2.75rem,6vw,4rem)] leading-[1.04] font-normal tracking-[-.01em] text-fg" style="--delay: .12s">
+          From creating stories for major brands to helping you tell your own.
+        </h1>
+        <p class="entrance mb-[18px] text-[17px] leading-[1.7]" style="--delay: .26s">
+          I’m Melissa Marks, a photographer based in Maryland, working across Maryland and Washington DC. I bring more than two decades of experience in media production, marketing, creative direction and branded content to every shoot.
+        </p>
+        <p class="entrance text-[17px] leading-[1.7]" style="--delay: .4s">[Approved short biography in Melissa’s own words.]</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-bg2 px-6 py-16 sm:py-26" aria-labelledby="about-photography">
+    <div class="mx-auto grid max-w-[1200px] gap-10 min-[992px]:grid-cols-2 min-[992px]:gap-16">
+      <div class="reveal">
+        <p class="eyebrow">Into photography</p>
+        <h2 id="about-photography" class="about-section-heading mb-6">A long-time interest, now hands-on</h2>
+        <p class="mb-[18px] text-[17px] leading-[1.7]">Photography has been a passion for years. Today I bring my creative and production experience into hands-on photography work, and I understand both the artistic and the commercial purpose of an image.</p>
+        <p class="text-[17px] leading-[1.7]">I continue to work freelance as a Creative Director, Executive Producer and Writer across media, marketing and branded content.</p>
+      </div>
+      <div class="reveal">
+        <p class="eyebrow">Early photography projects</p>
+        <div class="flex flex-col gap-4">
+          {projects.map(([title, description]) => (
+            <div class="bg-card px-7 py-6">
+              <h3 class="font-sans mb-1.5 text-[17px] font-semibold text-fg">{title}</h3>
+              <p class="text-[15px] leading-[1.6]">{description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="px-6 py-16 sm:py-26" aria-labelledby="about-approach">
+    <div class="mx-auto max-w-[1200px]">
+      <div class="reveal mb-12">
+        <p class="eyebrow">Creative approach</p>
+        <h2 id="about-approach" class="about-section-heading">How I work with you</h2>
+      </div>
+      <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-x-8 gap-y-10">
+        {approaches.map(([title, description]) => (
+          <div class="reveal border-t border-accent pt-5">
+            <h3 class="font-sans mb-2 text-[18px] font-semibold text-fg">{title}</h3>
+            <p class="text-[15px] leading-[1.65]">{description}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-bg2 px-6 py-16 sm:py-26" aria-labelledby="about-experience">
+    <div class="mx-auto flex max-w-[1200px] flex-col gap-10 min-[992px]:flex-row min-[992px]:gap-16">
+      <div class="reveal min-w-0 min-[992px]:flex-[1_1_360px]">
+        <p class="eyebrow">Selected experience</p>
+        <h2 id="about-experience" class="about-section-heading mb-6">20+ years of creative work</h2>
+        <p class="mb-8 text-[17px] leading-[1.7]">Most recently Creative Director at National Geographic CreativeWorks, from 2020 to 2025.</p>
+        <div class="flex flex-wrap items-center gap-8 border-t border-line pt-6">
+          <img class="block h-[30px] w-auto" src={sitePath('images/15f18d2e091383dd0bf80f055de1bf55.png')} alt="National Geographic" width="500" height="97" loading="lazy" decoding="async" />
+          <img class="block h-10 w-auto" src={sitePath('images/50931ae67f7e5a352f3203d82de9903f.png')} alt="Discovery Channel" width="500" height="125" loading="lazy" decoding="async" />
+          <img class="block h-12 w-auto" src={sitePath('images/3c741836c1e297019f79bee0866f4723.png')} alt="Travel Channel" width="330" height="165" loading="lazy" decoding="async" />
+        </div>
+      </div>
+      <div class="min-w-0 min-[992px]:flex-[1_1_520px]">
+        <h3 class="font-sans reveal mb-6 text-[18px] font-normal text-[#8a8178]">Work experience</h3>
+        <dl class="flex flex-col gap-[22px]">
+          {experience.map(([years, company, role]) => (
+            <div class="reveal text-[18px]">
+              <dt class="mb-1 font-medium text-fg">{years}</dt>
+              <dd class="pl-4 leading-[1.45] text-fg sm:pl-30">{company}</dd>
+              <dd class="pl-4 leading-[1.45] sm:pl-30">{role}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-fg px-6 py-20 text-center sm:py-30" aria-labelledby="about-contact">
+    <div class="reveal mx-auto max-w-[720px]">
+      <div class="mx-auto mb-8 h-px w-12 bg-accent" aria-hidden="true"></div>
+      <h2 id="about-contact" class="mb-5 font-serif text-[clamp(2.5rem,6vw,3.25rem)] leading-[1.08] font-normal tracking-[-.01em] text-bg">Let’s create something together</h2>
+      <p class="mb-9 text-[18px] leading-[1.65] text-[#aaa194]">Tell me about your business, your product or your next production.</p>
+      <a class="btn-gold rounded-[2px] px-8 py-3.5 text-[15px] leading-[normal] font-semibold tracking-normal normal-case" href={siteLinks.contact.href}>Discuss your project</a>
+    </div>
+  </section>
+</SiteLayout>
+
+<style>
+  .about-section-heading {
+    font-family: var(--font-serif);
+    font-size: clamp(2.25rem, 5vw, 3rem);
+    font-weight: 400;
+    line-height: 1.1;
+    letter-spacing: -.01em;
+    color: var(--fg);
+  }
+</style>

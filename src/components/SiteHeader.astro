@@ -1,0 +1,136 @@
+---
+import { siteLinks, siteName, type SitePage } from '../site';
+
+interface Props {
+  current: SitePage;
+}
+
+const { current } = Astro.props;
+const dark = current === 'home';
+const navItems = ['services', 'packages', 'portfolio', 'about'] as const;
+const contact = siteLinks.contact;
+---
+
+<header class:list={[
+  'border-b px-5 sm:px-6',
+  dark ? 'border-[#2a2622] bg-fg text-bg2 dark-header' : 'border-line bg-bg text-fg',
+]}>
+  <nav aria-label="Main navigation" class="wrap flex min-h-[76px] flex-wrap items-center justify-between gap-x-4 py-4 lg:min-h-0 lg:py-[26px]">
+    <a
+      class="max-w-[calc(100%-4rem)] font-serif text-[15px] leading-tight font-medium tracking-[.22em] uppercase sm:text-[19px]"
+      href={siteLinks.home.href}
+      aria-current={current === 'home' ? 'page' : undefined}
+    >
+      {siteName}
+    </a>
+
+    <div class="hidden items-center gap-7 lg:flex">
+      {navItems.map((page) => (
+        <a class="nav-link cap" href={siteLinks[page].href} aria-current={current === page ? 'page' : undefined}>
+          {siteLinks[page].label}
+        </a>
+      ))}
+      <a class={dark ? 'btn-gold' : 'btn-solid'} href={contact.href} aria-current={current === 'contact' ? 'page' : undefined}>
+        {contact.label}
+      </a>
+    </div>
+
+    <details data-mobile-menu class="relative lg:hidden">
+      <summary aria-controls="mobile-navigation" class="grid min-h-11 min-w-11 cursor-pointer list-none place-items-center border border-current">
+        <span class="sr-only">Menu</span>
+        <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25">
+          <path class="menu-lines" d="M2 5h16M2 10h16M2 15h16" />
+          <path class="menu-close" d="m3 3 14 14M17 3 3 17" />
+        </svg>
+      </summary>
+      <div
+        id="mobile-navigation"
+        class:list={[
+          'absolute top-[calc(100%+12px)] right-0 z-20 grid w-[min(18rem,calc(100vw-2.5rem))] gap-1 border p-4 shadow-lg',
+          dark ? 'border-[#3d3935] bg-fg' : 'border-line bg-bg',
+        ]}
+      >
+        {navItems.map((page) => (
+          <a class="nav-link cap flex min-h-11 items-center px-3" href={siteLinks[page].href} aria-current={current === page ? 'page' : undefined}>
+            {siteLinks[page].label}
+          </a>
+        ))}
+        <a class:list={['mt-2', dark ? 'btn-gold' : 'btn-solid']} href={contact.href} aria-current={current === 'contact' ? 'page' : undefined}>
+          {contact.label}
+        </a>
+      </div>
+    </details>
+  </nav>
+</header>
+
+<style>
+  .nav-link {
+    padding-block: 4px;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+    color: #3d3935;
+    transition: background-size .4s var(--ease-editorial);
+  }
+
+  details:not([open]) #mobile-navigation {
+    display: none;
+  }
+
+  .nav-link:hover {
+    background-size: 100% 1px;
+  }
+
+  .nav-link[aria-current="page"] {
+    background-image: linear-gradient(var(--accent), var(--accent));
+    background-size: 100% 1px;
+    color: var(--fg);
+    font-weight: 600;
+  }
+
+  .dark-header .nav-link {
+    color: var(--bg2);
+  }
+
+  .dark-header :is(a, summary):focus-visible {
+    outline-color: var(--accent);
+  }
+
+  summary::-webkit-details-marker,
+  .menu-close,
+  details[open] .menu-lines {
+    display: none;
+  }
+
+  details[open] .menu-close {
+    display: block;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-link {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  const menu = document.querySelector<HTMLDetailsElement>('[data-mobile-menu]');
+  const toggle = menu?.querySelector('summary');
+
+  if (menu && toggle) {
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menu.open) {
+        menu.open = false;
+        toggle.focus();
+      }
+    });
+
+    document.addEventListener('click', (event) => {
+      if (menu.open && event.target instanceof Node && !menu.contains(event.target)) {
+        menu.open = false;
+      }
+    });
+
+    window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
+      if (event.matches) menu.open = false;
+    });
+  }
+</script>

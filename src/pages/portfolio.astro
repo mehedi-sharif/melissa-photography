@@ -1,0 +1,203 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import { siteLinks, sitePath } from "../site";
+
+type Photograph = {
+  file: string;
+  alt: string;
+  position?: "center 30%" | "center 35%";
+};
+
+type Collection = {
+  id: string;
+  title: string;
+  photos: Photograph[];
+  placeholder?: string;
+};
+
+const collections: Collection[] = [
+  {
+    id: "food",
+    title: "Food & Product",
+    photos: [
+      { file: "de8f93ce36a9c00146839abcb03ed6f5.jpg", alt: "Sliced steak with charred greens on a white plate" },
+      { file: "2e7773bb9cc972d5d22dc5dc22cf2691.jpg", alt: "Slice of chocolate cake with cream on a wooden table" },
+      { file: "f03c91c06083e017899e62ad426b6d9d.jpg", alt: "Plated salad on a restaurant table" },
+      { file: "d8856d854f92ff05f4d2e2845c0a8d2e.jpg", alt: "Packaged snack product standing on a rock outdoors" },
+      { file: "9f8b24ae55523187d5c3ce878d1149ad.jpg", alt: "Golden cookies on a plate with a green rim" },
+      { file: "80bee15a2d02f0bfbdb68c6cb20f73d9.jpg", alt: "Sliced lemons on a wooden board" },
+      { file: "eb8bfa51ff34fba206a78d22ed6920a0.jpg", alt: "Stacked apple slices on a dark background" },
+      { file: "12a4ea9f245957d840783e226d1e3df2.jpg", alt: "Handmade ceramic pour-over coffee set on a wooden stump" },
+    ],
+  },
+  {
+    id: "brand",
+    title: "Brand & Lifestyle",
+    photos: [
+      { file: "84401db0206deef0e6f1c172083d0905.jpg", alt: "Fitness instructor leading a class in a bright studio" },
+      { file: "8a5c0fbbcce371be317b03cae81a6cef.jpg", alt: "Group fitness class on reformers in a brick-walled studio" },
+      { file: "7f5aa12998ef776f6e6a72fd58399061.jpg", alt: "Restaurant owner in a blue apron with arms crossed", position: "center 30%" },
+      { file: "deb7f1c958e5ee7cf1a1c8553702fcf7.jpg", alt: "Chef in a blue apron in a restaurant kitchen", position: "center 35%" },
+    ],
+  },
+  {
+    id: "portraits",
+    title: "Portraits & Headshots",
+    photos: [
+      { file: "13cb37b204ed7d13330649e1d95cbd4b.jpg", alt: "Woman with long dark hair in a black top, hand at her chin" },
+      { file: "66616e21bcd85d744d755ab48cd5866e.jpg", alt: "Smiling woman with curly hair in a green top" },
+      { file: "880a9a2ebf700bd682b7cff7fbdb72c6.jpg", alt: "Headshot of a man in a suit on a blue background" },
+      { file: "0be46045bbc213322e3191bce81019fb.jpg", alt: "Woman in black leaning on a leather chair in a styled room" },
+      { file: "76e9ed808c46bb3eb97296d8d196b62d.jpg", alt: "Headshot of a man in a plaid shirt on a blue background" },
+      { file: "67636b3fc8e30312b6cda5cd20ec4a2e.jpg", alt: "Headshot of a woman with long blonde hair on a blue background" },
+      { file: "56b9eace7aadad799b10dcd10a6afffb.jpg", alt: "Man in a denim shirt with arms crossed outdoors" },
+    ],
+  },
+  {
+    id: "property",
+    title: "Property",
+    photos: [
+      { file: "a0dcbab0a782ec88a2849a46b3bfeedc.jpg", alt: "Modern building reflected in a still pool" },
+      { file: "ee699a449dab188744fb6391680707d9.jpg", alt: "Modern building with a wide canopy and glass front" },
+    ],
+    placeholder: "Lifestyle detail",
+  },
+  {
+    id: "stage",
+    title: "Stage & Performance",
+    photos: [
+      { file: "6bd80e9f7b6c34a65e7613b27f035c84.jpg", alt: "Dancer in a hat crouching on a dark stage" },
+      { file: "4d52f4d5542890afb11a8830670993ba.jpg", alt: "Dancer in a one-arm handstand on a dark stage" },
+    ],
+    placeholder: "Recital",
+  },
+];
+
+const filters = [{ id: "all", title: "All" }, ...collections];
+const description = "Photography for food and product brands, small businesses, individuals, properties and the stage.";
+---
+
+<SiteLayout title="Portfolio — Melissa Marks Photography" description={description} current="portfolio">
+  <section class="px-6 pt-14 pb-8 sm:pt-[88px] sm:pb-12">
+    <div class="wrap">
+      <p class="eyebrow entrance mb-4">Portfolio</p>
+      <h1 class="entrance mb-5 font-serif text-[clamp(3rem,7vw,4.25rem)] leading-[1.04] font-normal tracking-[-.01em] text-fg" style="--delay: .12s">
+        Selected work
+      </h1>
+      <p class="entrance mb-10 max-w-[640px] text-lg leading-[1.65]" style="--delay: .26s">{description}</p>
+      <div
+        class="entrance flex flex-wrap gap-2.5"
+        style="--delay: .4s"
+        data-portfolio-filters
+        role="group"
+        aria-label="Filter by category"
+        hidden
+      >
+        {filters.map(({ id, title }) => (
+          <button
+            type="button"
+            data-category={id}
+            aria-pressed={id === "all" ? "true" : "false"}
+            class="min-h-11 cursor-pointer rounded-full border border-line px-[18px] py-2.5 text-sm text-[#3d3935] hover:border-accent aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
+          >
+            {title}
+          </button>
+        ))}
+      </div>
+      <p class="sr-only" data-portfolio-status role="status"></p>
+    </div>
+  </section>
+
+  <section class="px-6 pt-4 pb-16 sm:pt-6 sm:pb-[104px]" aria-label="Portfolio collections">
+    <div class="wrap flex flex-col gap-14 sm:gap-20">
+      {collections.map(({ id, title, photos, placeholder }) => (
+        <div id={id} data-portfolio-collection class="reveal scroll-mt-6">
+          <h2 class="mb-6 font-serif text-4xl leading-[1.1] font-normal tracking-[-.01em] text-fg sm:text-[40px]">{title}</h2>
+          <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-3">
+            {photos.map(({ file, alt, position }, index) => (
+              <figure class="motion-photo aspect-[4/5] overflow-hidden bg-[#e3dbcd]">
+                <img
+                  src={sitePath(`images/${file}`)}
+                  alt={alt}
+                  loading={id === "food" && index < 4 ? "eager" : "lazy"}
+                  fetchpriority={id === "food" && index === 0 ? "high" : undefined}
+                  decoding="async"
+                  class="h-full w-full object-cover"
+                  style={position && { objectPosition: position }}
+                />
+              </figure>
+            ))}
+            {placeholder && (
+              <div class="grid aspect-[4/5] place-items-center bg-[#e3dbcd] text-sm">{placeholder}</div>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-bg2 px-6 py-16 text-center sm:py-24">
+    <div class="reveal mx-auto max-w-[720px]">
+      <h2 class="mb-4 font-serif text-[clamp(2.5rem,5vw,3rem)] leading-[1.1] font-normal tracking-[-.01em] text-fg">
+        Like what you see?
+      </h2>
+      <p class="mb-8 text-[17px] leading-[1.65]">
+        Tell me about your project, and we will plan photography that fits it.
+      </p>
+      <a class="btn-solid" href={siteLinks.contact.href}>Discuss your project</a>
+    </div>
+  </section>
+</SiteLayout>
+
+<script>
+  const controls = document.querySelector<HTMLElement>("[data-portfolio-filters]");
+  const status = document.querySelector<HTMLElement>("[data-portfolio-status]");
+  const collections = [...document.querySelectorAll<HTMLElement>("[data-portfolio-collection]")];
+
+  if (controls && status) {
+    const buttons = [...controls.querySelectorAll<HTMLButtonElement>("[data-category]")];
+
+    function showCategory(category: string | null, announce = false) {
+      const activeButton = buttons.find((button) => button.dataset.category === category) ?? buttons[0];
+      const activeCategory = activeButton.dataset.category;
+
+      for (const button of buttons) {
+        button.setAttribute("aria-pressed", String(button === activeButton));
+      }
+      for (const collection of collections) {
+        collection.hidden = activeCategory !== "all" && collection.id !== activeCategory;
+      }
+
+      if (announce && status) {
+        status.textContent = activeCategory === "all"
+          ? "Showing all portfolio categories."
+          : `Showing ${activeButton.textContent?.trim()}.`;
+      }
+    }
+
+    function applyURLFilter() {
+      showCategory(new URL(window.location.href).searchParams.get("category"));
+    }
+
+    controls.addEventListener("click", (event) => {
+      const button = (event.target as Element).closest<HTMLButtonElement>("[data-category]");
+      const category = button?.dataset.category;
+
+      if (!category || button.getAttribute("aria-pressed") === "true") return;
+
+      const url = new URL(window.location.href);
+      if (category === "all") {
+        url.searchParams.delete("category");
+      } else {
+        url.searchParams.set("category", category);
+      }
+      url.hash = "";
+      window.history.pushState(null, "", url);
+      showCategory(category, true);
+    });
+
+    window.addEventListener("popstate", applyURLFilter);
+    applyURLFilter();
+    controls.hidden = false;
+  }
+</script>
