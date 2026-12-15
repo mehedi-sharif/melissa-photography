@@ -108,7 +108,7 @@ const services: Record<PhotographyCategory, Service> = {
   <section class="bg-bg2 px-5 py-11 sm:px-6 md:py-16" aria-labelledby="included-title">
     <div class="wrap">
       <h2 id="included-title" class="font-sans eyebrow reveal">Included in every session</h2>
-      <div class="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,210px),1fr))] gap-x-6 gap-y-8">
+      <div data-reveal-stagger class="mt-6 grid grid-cols-[repeat(auto-fill,minmax(min(100%,210px),1fr))] gap-x-6 gap-y-8">
         {sessionInclusions.map(({ title, description }) => (
           <div class="reveal border-t border-accent pt-4">
             <h3 class="font-sans mb-1.5 text-base font-semibold text-fg">{title}</h3>
@@ -126,7 +126,7 @@ const services: Record<PhotographyCategory, Service> = {
     const service = services[id];
     return (
       <section id={id} class="scroll-mt-6 px-5 pt-16 sm:px-6 md:pt-26" aria-labelledby={`${id}-title`}>
-        <div class="wrap flex flex-col items-start gap-8 min-[1032px]:flex-row min-[1032px]:gap-16">
+        <div data-reveal-stagger class="wrap flex flex-col items-start gap-8 min-[1032px]:flex-row min-[1032px]:gap-16">
           <figure
             class:list={[
               "motion-photo reveal m-0 w-full min-w-0 overflow-hidden min-[1032px]:flex-[1_1_440px]",

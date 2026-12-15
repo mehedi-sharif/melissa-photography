@@ -81,13 +81,13 @@ const description = "Photography for food and product brands, small businesses, 
   <section class="px-6 pt-14 pb-8 sm:pt-[88px] sm:pb-12">
     <div class="wrap">
       <p class="eyebrow entrance mb-4">Portfolio</p>
-      <h1 class="entrance mb-5 font-serif text-[clamp(3rem,7vw,4.25rem)] leading-[1.04] font-normal tracking-[-.01em] text-fg" style="--delay: .12s">
+      <h1 class="entrance mb-5 font-serif text-[clamp(3rem,7vw,4.25rem)] leading-[1.04] font-normal tracking-[-.01em] text-fg" style="--delay: .08s">
         Selected work
       </h1>
-      <p class="entrance mb-10 max-w-[640px] text-lg leading-[1.65]" style="--delay: .26s">{description}</p>
+      <p class="entrance mb-10 max-w-[640px] text-lg leading-[1.65]" style="--delay: .17s">{description}</p>
       <div
         class="entrance flex flex-wrap gap-2.5"
-        style="--delay: .4s"
+        style="--delay: .25s"
         data-portfolio-filters
         role="group"
         aria-label="Filter by category"
@@ -98,7 +98,7 @@ const description = "Photography for food and product brands, small businesses, 
             type="button"
             data-category={id}
             aria-pressed={id === "all" ? "true" : "false"}
-            class="min-h-11 cursor-pointer rounded-full border border-line px-[18px] py-2.5 text-sm text-[#3d3935] hover:border-accent aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
+            class="motion-button min-h-11 cursor-pointer rounded-full border border-line px-[18px] py-2.5 text-sm text-[#3d3935] hover:border-accent aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
           >
             {title}
           </button>
@@ -111,11 +111,11 @@ const description = "Photography for food and product brands, small businesses, 
   <section class="px-6 pt-4 pb-16 sm:pt-6 sm:pb-[104px]" aria-label="Portfolio collections">
     <div class="wrap flex flex-col gap-14 sm:gap-20">
       {collections.map(({ id, title, photos, placeholder }) => (
-        <div id={id} data-portfolio-collection class="reveal scroll-mt-6">
-          <h2 class="mb-6 font-serif text-4xl leading-[1.1] font-normal tracking-[-.01em] text-fg sm:text-[40px]">{title}</h2>
+        <div id={id} data-portfolio-collection class="scroll-mt-6">
+          <h2 class="mb-6 font-serif text-4xl leading-[1.1] font-normal tracking-[-.01em] text-fg sm:text-[40px]" data-gallery-settle>{title}</h2>
           <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,280px),1fr))] gap-3">
             {photos.map(({ file, alt, position }, index) => (
-              <figure class="motion-photo aspect-[4/5] overflow-hidden bg-[#e3dbcd]">
+              <figure class="motion-photo aspect-[4/5] overflow-hidden bg-[#e3dbcd]" data-gallery-settle>
                 <img
                   src={sitePath(`images/${file}`)}
                   alt={alt}
@@ -128,7 +128,7 @@ const description = "Photography for food and product brands, small businesses, 
               </figure>
             ))}
             {placeholder && (
-              <div class="grid aspect-[4/5] place-items-center bg-[#e3dbcd] text-sm">{placeholder}</div>
+              <div class="grid aspect-[4/5] place-items-center bg-[#e3dbcd] text-sm" data-gallery-settle>{placeholder}</div>
             )}
           </div>
         </div>
@@ -156,6 +156,28 @@ const description = "Photography for food and product brands, small businesses, 
 
   if (controls && status) {
     const buttons = [...controls.querySelectorAll<HTMLButtonElement>("[data-category]")];
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const easing = getComputedStyle(controls).getPropertyValue("--ease-editorial").trim() || "ease-out";
+    let galleryAnimations: Animation[] = [];
+
+    function cancelGalleryMotion() {
+      for (const animation of galleryAnimations) animation.cancel();
+      galleryAnimations = [];
+    }
+
+    function animateGallery(collection: HTMLElement | undefined, delay = 0) {
+      cancelGalleryMotion();
+      if (!motion.matches || !collection?.animate) return;
+
+      // Settle the title and first row without moving the whole gallery at once.
+      const elements = [...collection.querySelectorAll<HTMLElement>("[data-gallery-settle]")].slice(0, 5);
+      galleryAnimations = elements.map((element, index) => element.animate([
+        { opacity: .82, transform: "translateY(8px)" },
+        { opacity: 1, transform: "translateY(0)" },
+      ], { duration: 350, delay: delay + 28 * index, easing, fill: "backwards" }));
+    }
+
+    motion.addEventListener("change", cancelGalleryMotion);
 
     function showCategory(category: string | null, announce = false) {
       const activeButton = buttons.find((button) => button.dataset.category === category) ?? buttons[0];
@@ -173,10 +195,13 @@ const description = "Photography for food and product brands, small businesses, 
           ? "Showing all portfolio categories."
           : `Showing ${activeButton.textContent?.trim()}.`;
       }
+
+      return collections.find((collection) => !collection.hidden);
     }
 
     function applyURLFilter() {
-      showCategory(new URL(window.location.href).searchParams.get("category"));
+      cancelGalleryMotion();
+      return showCategory(new URL(window.location.href).searchParams.get("category"));
     }
 
     controls.addEventListener("click", (event) => {
@@ -193,11 +218,12 @@ const description = "Photography for food and product brands, small businesses, 
       }
       url.hash = "";
       window.history.pushState(null, "", url);
-      showCategory(category, true);
+      animateGallery(showCategory(category, true));
     });
 
     window.addEventListener("popstate", applyURLFilter);
-    applyURLFilter();
+    const initialCollection = applyURLFilter();
     controls.hidden = false;
+    animateGallery(initialCollection, 160);
   }
 </script>

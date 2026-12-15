@@ -23,7 +23,8 @@
     --accent-ink: #74562b;
     --line: #d9cfbf;
     --card: #f9f5ee;
-    --ease-editorial: cubic-bezier(.2, .7, .2, 1);
+    --ease-editorial: cubic-bezier(.16, 1, .3, 1);
+    --ease-interactive: cubic-bezier(.2, .75, .3, 1);
   }
 
   body {
@@ -45,9 +46,9 @@
 
   a,
   button {
-    transition: color .4s var(--ease-editorial),
-      background-color .4s var(--ease-editorial),
-      border-color .4s var(--ease-editorial);
+    transition: color .24s var(--ease-interactive),
+      background-color .24s var(--ease-interactive),
+      border-color .24s var(--ease-interactive);
   }
 
   button:not(:disabled) {
@@ -149,50 +150,116 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .entrance,
-  .reveal.is-visible {
-    animation: rise-in 1.05s var(--ease-editorial) both;
-    animation-delay: var(--delay, 0s);
+  .entrance:not(:focus-within) {
+    animation: rise-in .84s var(--ease-editorial) backwards var(--delay, 0s);
+    --rise-distance: 18px;
   }
 
-  .entrance.eyebrow::before,
-  .entrance .eyebrow::before {
+  .entrance.eyebrow::before {
     transform-origin: left;
-    animation: draw-line 1.2s var(--ease-editorial) both .45s;
+    animation: draw-line .78s var(--ease-editorial) backwards .08s;
   }
 
-  .image-reveal {
-    animation: unmask-image 1.6s cubic-bezier(.7, 0, .2, 1) both var(--delay, .3s);
+  .image-reveal:not([data-reveal-pending]) {
+    animation: unmask-image 1.12s var(--ease-editorial) backwards var(--delay, .04s);
+  }
+
+  .image-reveal[data-reveal-pending] {
+    opacity: 0;
   }
 
   .reveal[data-reveal-pending]:not(:focus-within) {
     opacity: 0;
-    transform: translateY(32px);
+    translate: 0 var(--rise-distance, 12px);
+  }
+
+  .reveal.is-visible:not(:focus-within) {
+    animation: rise-in .72s var(--ease-editorial) backwards var(--reveal-delay, 0s);
+  }
+
+  .reveal.is-visible.eyebrow::before,
+  .reveal.is-visible .eyebrow::before {
+    transform-origin: left;
+    animation: draw-line .7s var(--ease-editorial) backwards var(--reveal-delay, 0s);
   }
 
   .motion-photo img {
-    transition: transform 1.4s var(--ease-editorial), filter .8s var(--ease-editorial);
+    transition: transform .95s var(--ease-editorial);
   }
 
-  @media (hover: hover) {
+  :is(.btn-solid, .btn-ghost, .btn-gold, .motion-button) {
+    transition: color .24s var(--ease-interactive),
+      background-color .24s var(--ease-interactive),
+      border-color .24s var(--ease-interactive),
+      text-decoration-color .24s var(--ease-interactive),
+      transform .36s var(--ease-editorial);
+  }
+
+  :is(.btn-solid, .btn-ghost, .btn-gold, .motion-button-primary) {
+    position: relative;
+  }
+
+  :is(.btn-solid, .btn-ghost, .btn-gold, .motion-button-primary)::after {
+    position: absolute;
+    inset: auto 14px 6px;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent, currentColor 28%, currentColor 72%, transparent);
+    opacity: 0;
+    transform: scaleX(.12);
+    transform-origin: left;
+    transition: opacity .22s var(--ease-interactive), transform .46s var(--ease-editorial);
+    content: '';
+  }
+
+  :is(.btn-solid, .btn-ghost, .btn-gold, .motion-button):focus-visible {
+    transform: translateY(-2px);
+  }
+
+  :is(.btn-solid, .btn-ghost, .btn-gold, .motion-button-primary):is(:focus-visible, :active, [data-button-pressed])::after {
+    opacity: .34;
+    transform: scaleX(1);
+  }
+
+  @media (min-width: 40rem) {
+    [data-reveal-stagger] > .reveal:nth-child(3n + 2) { --reveal-delay: .06s; }
+    [data-reveal-stagger] > .reveal:nth-child(3n) { --reveal-delay: .12s; }
+  }
+
+  @media (hover: hover) and (pointer: fine) {
     .motion-photo:hover img {
       transform: scale(1.04);
     }
+
+    :is(.btn-solid, .btn-ghost, .btn-gold, .motion-button):hover:not(:disabled) {
+      transform: translateY(-2px);
+    }
+
+    :is(.btn-solid, .btn-ghost, .btn-gold, .motion-button-primary):hover:not(:disabled)::after {
+      opacity: .34;
+      transform: scaleX(1);
+    }
+  }
+
+  :is(.btn-solid, .btn-ghost, .btn-gold, .motion-button):is(:active, [data-button-pressed]):not(:disabled) {
+    transform: translateY(1px) scale(.98);
+    transition-duration: .09s;
   }
 }
 
 @keyframes rise-in {
-  from { opacity: 0; transform: translateY(32px); }
-  to { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; translate: 0 var(--rise-distance, 12px); }
+  to { opacity: 1; translate: 0 0; }
 }
 
 @keyframes draw-line {
-  from { transform: scaleX(0); }
+  from { opacity: .35; transform: scaleX(.12); }
   to { transform: scaleX(1); }
 }
 
 @keyframes unmask-image {
-  from { clip-path: inset(0 0 100% 0); }
+  from { opacity: .12; clip-path: inset(0 0 42% 0); }
+  65% { opacity: 1; }
   to { clip-path: inset(0); }
 }
 

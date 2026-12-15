@@ -218,7 +218,7 @@ const questions = [
             >{heading}</h2>
             <p class="mb-9 max-w-[640px] leading-[1.6] text-muted">{group.description}</p>
           </div>
-          <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-5">
+          <div data-reveal-stagger class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,300px),1fr))] gap-5">
             {group.packages.map(({ name, price, rate, features }) => (
               <div class="reveal">
                 <article class="package-card flex h-full flex-col gap-4 border border-line bg-card p-6 sm:p-8">
@@ -259,7 +259,7 @@ const questions = [
       </div>
 
       <p class="reveal mb-5 text-[13px] font-semibold tracking-[.16em] text-accent uppercase">How a custom project works</p>
-      <ol class="mb-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-8">
+      <ol data-reveal-stagger class="mb-12 grid grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-8">
         {process.map(({ title, description }, index) => (
           <li class="reveal border-t border-[#4a4237] pt-[18px]">
             <p class="mb-2.5 font-serif text-4xl leading-none text-accent" aria-hidden="true">{String(index + 1).padStart(2, "0")}</p>
@@ -298,9 +298,9 @@ const questions = [
       </div>
       <div class="reveal min-w-0 flex-[2_1_560px] border-t border-line">
         {questions.map(({ question, answer }) => (
-          <details class="border-b border-line py-5 open:[&_summary]:text-accent-ink">
-            <summary class="min-h-7 cursor-pointer text-lg font-medium text-fg transition-colors hover:text-accent-ink">{question}</summary>
-            <p class="mt-3 text-[15px] leading-[1.65] text-muted">{answer}</p>
+          <details class="faq border-b border-line py-5 open:[&_summary]:text-accent-ink">
+            <summary class="motion-button min-h-7 cursor-pointer text-lg font-medium text-fg hover:text-accent-ink">{question}</summary>
+            <p class="faq-answer mt-3 text-[15px] leading-[1.65] text-muted">{answer}</p>
           </details>
         ))}
       </div>
@@ -321,16 +321,45 @@ const questions = [
 </SiteLayout>
 
 <style>
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .package-card {
-      transition:
-        transform .6s cubic-bezier(.2, .7, .2, 1),
-        box-shadow .6s cubic-bezier(.2, .7, .2, 1);
+  @media (prefers-reduced-motion: no-preference) {
+    .faq[open] > .faq-answer {
+      animation: answer-in .42s var(--ease-editorial) backwards;
     }
 
-    .package-card:hover {
-      transform: translateY(-6px);
-      box-shadow: 0 28px 56px -28px rgb(20 18 16 / .4);
+    @supports (interpolate-size: allow-keywords) and (transition-behavior: allow-discrete) and selector(details::details-content) {
+      .faq {
+        interpolate-size: allow-keywords;
+      }
+
+      .faq::details-content {
+        block-size: 0;
+        overflow: clip;
+        transition: block-size .38s var(--ease-editorial),
+          content-visibility .38s allow-discrete;
+      }
+
+      .faq[open]::details-content {
+        block-size: auto;
+      }
     }
+
+    @media (hover: hover) and (pointer: fine) {
+      .package-card {
+        transition: transform .44s var(--ease-editorial),
+          box-shadow .44s var(--ease-editorial),
+          border-color .24s var(--ease-interactive);
+      }
+
+      .package-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 22px 48px -26px rgb(20 18 16 / .35);
+        border-color: #cfc4b3;
+      }
+    }
+  }
+
+  @keyframes answer-in {
+    from { opacity: 0; translate: 0 -5px; }
+    to { opacity: 1; translate: 0 0; }
   }
 </style>

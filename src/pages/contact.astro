@@ -86,12 +86,12 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
     <div class="wrap flex flex-col gap-12 lg:flex-row lg:gap-[72px]">
       <div class="min-w-0 lg:grow lg:basis-[340px]">
         <p class="eyebrow entrance mb-4">Start a project</p>
-        <h1 class="entrance mb-6 font-serif text-[clamp(2.75rem,6vw,3.75rem)] leading-[1.04] font-normal tracking-[-.01em] text-fg" style="--delay: .12s">
+        <h1 class="entrance mb-6 font-serif text-[clamp(2.75rem,6vw,3.75rem)] leading-[1.04] font-normal tracking-[-.01em] text-fg" style="--delay: .08s">
           Let’s talk about your project
         </h1>
-        <p class="entrance mb-10 text-[17px] leading-[1.7]" style="--delay: .26s">{description}</p>
+        <p class="entrance mb-10 text-[17px] leading-[1.7]" style="--delay: .17s">{description}</p>
 
-        <div class="entrance grid gap-7 border-t border-accent pt-7 text-base leading-[1.6] text-fg" style="--delay: .4s">
+        <div class="entrance grid gap-7 border-t border-accent pt-7 text-base leading-[1.6] text-fg" style="--delay: .25s">
           <div>
             <h2 class={sideHeading}>Email</h2>
             <p><a class="contact-link wrap-anywhere" href={`mailto:${email}`}>{email}</a></p>
@@ -114,7 +114,7 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
         </div>
       </div>
 
-      <div class="entrance min-w-0 bg-bg2 p-6 sm:p-12 lg:grow lg:basis-[560px]" style="--delay: .26s">
+      <div class="entrance min-w-0 bg-bg2 p-6 sm:p-12 lg:grow lg:basis-[560px]" style="--delay: .17s">
         <div data-inquiry data-email={email} hidden>
           <div data-inquiry-steps class="flex flex-col gap-8 sm:min-h-[520px]">
             <div>
@@ -124,7 +124,7 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
                 </p>
                 <button
                   type="button"
-                  class="min-h-11 cursor-pointer px-1 py-2 text-sm text-[#3d3935] hover:text-accent-ink"
+                  class="motion-button min-h-11 cursor-pointer px-1 py-2 text-sm text-[#3d3935] hover:text-accent-ink"
                   data-inquiry-back
                   hidden
                 >
@@ -140,13 +140,12 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
                 aria-valuenow="1"
                 data-inquiry-progress
               >
-                <div class="progress-fill h-full bg-accent-ink motion-safe:transition-[width] motion-safe:duration-300" style={`width: ${100 / total}%`}></div>
+                <div class="progress-fill h-full bg-accent-ink" style={`--inquiry-progress: ${1 / total}`}></div>
               </div>
             </div>
 
             {questions.map(({ key, title, choices }, index) => (
               <div
-                class="inquiry-panel"
                 data-inquiry-step
                 data-question={title}
                 role="group"
@@ -162,7 +161,7 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
                   {choices.map(({ label, service }, optionIndex) => (
                     <button
                       type="button"
-                      class="inquiry-choice group flex min-h-14 w-full cursor-pointer items-center gap-3.5 rounded-xs border border-[#cfc4b3] bg-[#f9f5ee] px-[18px] py-3 text-left text-base text-fg hover:border-accent-ink aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
+                      class="inquiry-choice motion-button group flex min-h-14 w-full cursor-pointer items-center gap-3.5 rounded-xs border border-[#cfc4b3] bg-[#f9f5ee] px-[18px] py-3 text-left text-base text-fg hover:border-accent-ink aria-pressed:border-fg aria-pressed:bg-fg aria-pressed:text-bg"
                       data-answer={label}
                       data-service={service}
                       aria-pressed="false"
@@ -178,7 +177,6 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
             ))}
 
             <form
-              class="inquiry-panel"
               aria-labelledby="question-details"
               action={`mailto:${email}`}
               method="post"
@@ -212,7 +210,7 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
                 </label>
               </div>
               <div class="mt-7 flex flex-wrap items-center gap-5">
-                <button type="submit" class="inquiry-send min-h-12 cursor-pointer rounded-xs bg-fg px-8 py-3.5 text-[15px] font-medium text-bg hover:bg-accent-ink">
+                <button type="submit" class="inquiry-send motion-button motion-button-primary min-h-12 cursor-pointer rounded-xs bg-fg px-8 py-3.5 text-[15px] font-medium text-bg hover:bg-accent-ink">
                   Open email draft
                 </button>
                 <p class="text-[13px] text-[#6f6860]">* Required</p>
@@ -220,7 +218,7 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
             </form>
           </div>
 
-          <div class="inquiry-panel flex flex-col items-start gap-4 py-8 sm:py-12" data-inquiry-ready hidden>
+          <div class="flex flex-col items-start gap-4 py-8 sm:py-12" data-inquiry-ready hidden>
             <div class="h-px w-12 bg-accent"></div>
             <h2 class="font-serif text-[clamp(2.25rem,4.5vw,2.75rem)] leading-[1.1] font-normal tracking-[-.01em] text-fg" tabindex="-1">
               Your inquiry is ready to email.
@@ -230,7 +228,7 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
             </p>
             <div class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-3">
               <a class="btn-solid" href={`mailto:${email}`} data-inquiry-draft>Open email draft</a>
-              <button class="contact-link min-h-11 cursor-pointer text-sm text-fg" type="button" data-inquiry-edit>Edit inquiry</button>
+              <button class="contact-link motion-button min-h-11 cursor-pointer text-sm text-fg" type="button" data-inquiry-edit>Edit inquiry</button>
             </div>
             <a class="contact-link flex min-h-11 items-center text-sm text-fg" href={siteLinks.portfolio.href}>Explore the portfolio</a>
           </div>
@@ -251,7 +249,6 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
     text-decoration: underline;
     text-decoration-color: transparent;
     text-underline-offset: .24em;
-    transition: color .4s, text-decoration-color .4s;
   }
 
   .contact-link:hover {
@@ -288,20 +285,20 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
     resize: vertical;
   }
 
-  .inquiry-choice,
-  .inquiry-send {
-    transition: background-color .4s, border-color .4s, color .4s;
+  .progress-fill {
+    transform: scaleX(var(--inquiry-progress));
+    transform-origin: left center;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .inquiry-panel:not([hidden]) {
-      animation: inquiry-panel-in .45s cubic-bezier(.2, .7, .2, 1) both;
+    .contact-link:not(.motion-button) {
+      transition: color .25s var(--ease-interactive, ease-out),
+        text-decoration-color .25s var(--ease-interactive, ease-out);
     }
-  }
 
-  @keyframes inquiry-panel-in {
-    from { opacity: 0; transform: translateY(12px); }
-    to { opacity: 1; transform: none; }
+    .progress-fill {
+      transition: transform .45s var(--ease-editorial);
+    }
   }
 </style>
 
@@ -324,7 +321,22 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
     const params = new URLSearchParams(window.location.search);
     const packageName = params.get("package")?.replace(/\s+/g, " ").trim().slice(0, 120);
     const service = params.get("service");
+    const motion = window.matchMedia("(prefers-reduced-motion: no-preference)");
+    const easing = getComputedStyle(inquiry).getPropertyValue("--ease-editorial").trim() || "ease-out";
     let current = 0;
+    let stepAnimation: Animation | undefined;
+
+    function animatePanel(panel: HTMLElement, offset: number) {
+      stepAnimation?.cancel();
+      if (!motion.matches || !panel.animate) return;
+
+      stepAnimation = panel.animate([
+        { opacity: .78, transform: `translateX(${offset}px)` },
+        { opacity: 1, transform: "translateX(0)" },
+      ], { duration: 360, easing });
+    }
+
+    motion.addEventListener("change", () => stepAnimation?.cancel());
 
     function focusHeading(panel: HTMLElement) {
       const heading = panel.querySelector<HTMLElement>("h2")!;
@@ -333,6 +345,7 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
     }
 
     function showStep(index: number, focus = true) {
+      const offset = index < current ? -8 : 8;
       current = index;
       for (const [panelIndex, panel] of panels.entries()) {
         panel.hidden = panelIndex !== index;
@@ -341,9 +354,12 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
       count.textContent = `Question ${step} of ${panels.length}`;
       back.hidden = index === 0;
       progress.setAttribute("aria-valuenow", String(step));
-      progressFill.style.width = `${100 * step / panels.length}%`;
+      progressFill.style.setProperty("--inquiry-progress", String(step / panels.length));
 
-      if (focus) focusHeading(panels[index]);
+      if (focus) {
+        focusHeading(panels[index]);
+        animatePanel(panels[index], offset);
+      }
     }
 
     function selectAnswer(button: HTMLButtonElement) {
@@ -402,6 +418,7 @@ const stepHint = "mb-7 text-[15px] text-[#6f6860]";
       steps.hidden = true;
       ready.hidden = false;
       focusHeading(ready);
+      animatePanel(ready, 8);
       window.location.assign(url);
     });
 

@@ -88,21 +88,21 @@ const steps = [
     <div class="mx-auto flex max-w-[1200px] flex-col items-center gap-10 min-[1080px]:flex-row min-[1080px]:gap-18">
       <div class="w-full min-w-0 min-[1080px]:flex-[1_1_440px]">
         <p class="eyebrow entrance home-hero-label">Photography · Maryland &amp; Washington DC</p>
-        <h1 id="home-heading" style="--delay: .12s" class="entrance mb-7 font-serif text-[clamp(2.75rem,7vw,5rem)] leading-none font-normal tracking-[-.01em] text-bg">
+        <h1 id="home-heading" style="--delay: .08s" class="entrance mb-7 font-serif text-[clamp(2.75rem,7vw,5rem)] leading-none font-normal tracking-[-.01em] text-bg">
           Photography that brings <em class="text-accent">your story</em> to life.
         </h1>
-        <p style="--delay: .26s" class="entrance mb-8 max-w-[500px] text-[18px] leading-[1.7] text-[#aaa194] sm:mb-11">
+        <p style="--delay: .17s" class="entrance mb-8 max-w-[500px] text-[18px] leading-[1.7] text-[#aaa194] sm:mb-11">
           Thoughtful, professional photography for businesses, brands and people. From product and food photography to brand imagery and portraits, let’s create visuals that tell your story.
         </p>
-        <div style="--delay: .4s" class="entrance flex flex-wrap gap-3.5">
+        <div style="--delay: .25s" class="entrance flex flex-wrap gap-3.5">
           <a class="btn-gold rounded-[2px] px-8 py-3.5 text-[15px] leading-[normal] font-semibold tracking-normal normal-case" href={siteLinks.contact.href}>Discuss your project</a>
-          <a class="home-hero-secondary" href={siteLinks.portfolio.href}>View portfolio</a>
+          <a class="motion-button home-hero-secondary" href={siteLinks.portfolio.href}>View portfolio</a>
         </div>
       </div>
       <div class="grid w-full min-w-0 grid-cols-2 grid-rows-[repeat(2,clamp(8rem,25vw,18.75rem))] gap-3 min-[1080px]:flex-[1_1_520px] min-[1080px]:grid-rows-[repeat(2,300px)]">
         <img class="image-reveal row-span-2 block size-full object-cover object-[72%_50%]" src={sitePath('images/de8f93ce36a9c00146839abcb03ed6f5.jpg')} alt="Sliced steak with charred greens on a white plate" width="1280" height="1600" fetchpriority="high" />
-        <img class="image-reveal block size-full object-cover object-[70%_18%]" src={sitePath('images/7f5aa12998ef776f6e6a72fd58399061.jpg')} alt="Restaurant owner in a blue apron with arms crossed" width="996" height="1500" />
-        <img class="image-reveal block size-full object-cover object-[center_25%]" src={sitePath('images/66616e21bcd85d744d755ab48cd5866e.jpg')} alt="Smiling woman with curly hair in a green top" width="1316" height="1600" />
+        <img class="image-reveal block size-full object-cover object-[70%_18%]" style="--delay: .12s" src={sitePath('images/7f5aa12998ef776f6e6a72fd58399061.jpg')} alt="Restaurant owner in a blue apron with arms crossed" width="996" height="1500" />
+        <img class="image-reveal block size-full object-cover object-[center_25%]" style="--delay: .2s" src={sitePath('images/66616e21bcd85d744d755ab48cd5866e.jpg')} alt="Smiling woman with curly hair in a green top" width="1316" height="1600" />
       </div>
     </div>
   </section>
@@ -141,10 +141,10 @@ const steps = [
         </div>
         <a class="home-more" href={siteLinks.services.href}>All services and pricing</a>
       </div>
-      <div class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-x-6 gap-y-10">
+      <div data-reveal-stagger class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,320px),1fr))] gap-x-6 gap-y-10">
         {services.map(({ id, title, description, image, alt, position }) => (
           <a class="reveal home-service flex flex-col gap-3 text-inherit no-underline" href={`${siteLinks.services.href}#${id}`}>
-            <div class="aspect-[4/3] overflow-hidden">
+            <div class="motion-photo aspect-[4/3] overflow-hidden">
               <img class="block size-full object-cover" src={sitePath(`images/${image}`)} alt={alt} style={{ objectPosition: position }} loading="lazy" decoding="async" />
             </div>
             <h3 class="font-sans mt-2 text-xl font-semibold text-fg">{title}</h3>
@@ -172,7 +172,7 @@ const steps = [
         </div>
         <a class="home-more" href={siteLinks.portfolio.href}>View full portfolio</a>
       </div>
-      <div class="grid auto-rows-[300px] grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-3">
+      <div data-reveal-stagger class="grid auto-rows-[300px] grid-cols-[repeat(auto-fill,minmax(min(100%,260px),1fr))] gap-3">
         {photographs.map(([image, alt, caption, position]) => (
           <figure class="reveal motion-photo relative overflow-hidden">
             <img class="block size-full object-cover" src={sitePath(`images/${image}`)} alt={alt} style={{ objectPosition: position }} loading="lazy" decoding="async" />
@@ -190,7 +190,7 @@ const steps = [
         <h2 id="home-why-melissa" class="home-section-heading mb-6">A creative director behind the camera</h2>
         <p class="text-[17px] leading-[1.7]">Beautiful images are only part of the job. Your photos also have to work on your website, your products and your marketing.</p>
       </div>
-      <div class="grid min-w-0 gap-x-8 gap-y-10 sm:grid-cols-2 min-[1020px]:flex-[1_1_520px]">
+      <div data-reveal-stagger class="grid min-w-0 gap-x-8 gap-y-10 sm:grid-cols-2 min-[1020px]:flex-[1_1_520px]">
         {reasons.map(([title, description]) => (
           <div class="reveal min-w-0 border-t border-accent pt-5">
             <h3 class="font-sans mb-2 text-[18px] font-semibold text-fg">{title}</h3>
@@ -207,7 +207,7 @@ const steps = [
         <p class="eyebrow">How it works</p>
         <h2 id="home-steps" class="home-section-heading">Four simple steps</h2>
       </div>
-      <ol class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-6" role="list">
+      <ol data-reveal-stagger class="grid grid-cols-[repeat(auto-fill,minmax(min(100%,240px),1fr))] gap-6" role="list">
         {steps.map(([title, description], index) => (
           <li class="reveal bg-card p-8">
             <p class="mb-4 font-serif text-[44px] leading-none text-accent-ink" aria-hidden="true">{String(index + 1).padStart(2, '0')}</p>
@@ -279,30 +279,36 @@ const steps = [
     letter-spacing: .18em;
     text-transform: uppercase;
     text-decoration: none;
-    transition: color .4s, background-size .4s;
   }
 
-  .home-more:hover {
+  .home-more:is(:hover, :focus-visible) {
     background-size: 100% 1px;
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .home-marquee-track {
-      animation: home-scroll 48s linear infinite;
+    .home-more {
+      transition: background-size .4s var(--ease-editorial);
     }
 
-    .home-marquee:hover .home-marquee-track {
-      animation-play-state: paused;
+    @supports (animation-timeline: view()) {
+      .home-marquee {
+        --marquee-timeline: --home-marquee;
+        view-timeline-name: var(--marquee-timeline);
+      }
+
+      .home-marquee-track {
+        animation: home-scroll 1ms linear both;
+        animation-timeline: var(--marquee-timeline);
+        animation-range: entry exit;
+      }
     }
 
-    .home-service img {
-      transition: transform 1.4s cubic-bezier(.2, .7, .2, 1), filter .8s cubic-bezier(.2, .7, .2, 1);
+    @media (hover: hover) and (pointer: fine) {
+      .home-service:hover img { transform: scale(1.04); }
     }
-
-    .home-service:hover img { transform: scale(1.015); filter: brightness(1.05); }
   }
 
   @keyframes home-scroll {
-    to { transform: translateX(-50%); }
+    to { transform: translateX(-10%); }
   }
 </style>

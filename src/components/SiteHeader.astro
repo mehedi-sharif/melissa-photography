@@ -36,7 +36,7 @@ const contact = siteLinks.contact;
     </div>
 
     <details data-mobile-menu class="relative lg:hidden">
-      <summary aria-controls="mobile-navigation" class="grid min-h-11 min-w-11 cursor-pointer list-none place-items-center border border-current">
+      <summary aria-controls="mobile-navigation" class="motion-button grid min-h-11 min-w-11 cursor-pointer list-none place-items-center border border-current">
         <span class="sr-only">Menu</span>
         <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.25">
           <path class="menu-lines" d="M2 5h16M2 10h16M2 15h16" />
@@ -65,25 +65,45 @@ const contact = siteLinks.contact;
 
 <style>
   .nav-link {
+    position: relative;
     padding-block: 4px;
-    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
     color: #3d3935;
-    transition: background-size .4s var(--ease-editorial);
   }
 
   details:not([open]) #mobile-navigation {
     display: none;
   }
 
-  .nav-link:hover {
-    background-size: 100% 1px;
+  .nav-link::after {
+    position: absolute;
+    inset: auto 0 0;
+    height: 1px;
+    background: currentColor;
+    content: '';
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+
+  .nav-link:focus-visible::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  @media (hover: hover) {
+    .nav-link:hover::after {
+      transform: scaleX(1);
+      transform-origin: left;
+    }
   }
 
   .nav-link[aria-current="page"] {
-    background-image: linear-gradient(var(--accent), var(--accent));
-    background-size: 100% 1px;
     color: var(--fg);
     font-weight: 600;
+  }
+
+  .nav-link[aria-current="page"]::after {
+    background: var(--accent);
+    transform: scaleX(1);
   }
 
   .dark-header .nav-link {
@@ -94,20 +114,38 @@ const contact = siteLinks.contact;
     outline-color: var(--accent);
   }
 
-  summary::-webkit-details-marker,
-  .menu-close,
-  details[open] .menu-lines {
+  summary::-webkit-details-marker {
     display: none;
   }
 
-  details[open] .menu-close {
-    display: block;
+  .menu-close,
+  details[open] .menu-lines {
+    opacity: 0;
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    .nav-link {
-      transition: none;
+  details[open] .menu-close {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-link::after {
+      transition: transform .32s var(--ease-editorial);
     }
+
+    .menu-lines,
+    .menu-close {
+      transition: opacity .16s var(--ease-interactive, ease-out);
+    }
+
+    details[open] #mobile-navigation:not(:focus-within) {
+      animation: menu-in .28s var(--ease-editorial) both;
+      transform-origin: top right;
+    }
+  }
+
+  @keyframes menu-in {
+    from { opacity: 0; transform: translateY(-6px) scale(.985); }
+    to { opacity: 1; transform: none; }
   }
 </style>
 
